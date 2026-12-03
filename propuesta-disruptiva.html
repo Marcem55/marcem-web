@@ -2,6 +2,7 @@
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Disruptiva Concept | Contenido para marcas en San Nicolás y Rosario | Maqueta</title>
 <meta name="description" content="Disruptiva Concept: estrategia, contenido, redes sociales y pauta para marcas de San Nicolás y Rosario. Maqueta de portafolio hecha por MARCEM.">
@@ -58,7 +59,8 @@ p{margin:0}
 .btn.sm{min-height:42px;padding:0 16px;font-size:15px}
 .btn.y{background:var(--amarillo);color:var(--tinta);border-color:var(--amarillo)}
 .btn.ghost{background:transparent;color:inherit;border-color:currentColor}
-.btn.wa{background:#1F8F4E;border-color:#1F8F4E;color:#fff}
+.btn.wa{background:var(--violeta);border-color:var(--violeta);color:#fff}
+.btn.wa:hover{background:var(--hondo);border-color:var(--hondo)}
 .btn svg{width:20px;height:20px;flex:none}
 
 /* hero */
@@ -111,8 +113,8 @@ section{padding:68px 0}
 
 /* marcas */
 .brands{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
-.brands span{font-family:var(--tit);font-weight:700;font-size:clamp(22px,5vw,36px);padding:6px 18px;border:2px solid var(--tinta);border-radius:999px}
-.brands span:nth-child(2n){background:var(--amarillo);border-color:var(--amarillo)}
+.brands span,.mq-track span{font-family:var(--tit);font-weight:700;font-size:clamp(22px,5vw,36px);padding:6px 18px;border:2px solid var(--tinta);border-radius:999px}
+.brands span:nth-child(2n),.mq-track span:nth-child(2n){background:var(--amarillo);border-color:var(--amarillo)}
 .brands .more{font-family:var(--txt);font-size:15px;font-weight:600;border:2px dashed #C8A200;background:#FFF6CC;color:#4A3B00}
 
 
@@ -203,6 +205,59 @@ dialog::backdrop{background:rgba(29,20,36,.6)}
 .dlg .to{font-size:13.5px;color:var(--gris);margin-bottom:8px}
 .dlg .note{font-size:14px;color:var(--gris);margin-top:12px}
 .dlg .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+
+/* ===== movimiento (se apaga con "reducir movimiento") ===== */
+.btn{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background-color .25s,color .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px -12px rgba(29,20,36,.55)}
+.btn:active{transform:translateY(0) scale(.98)}
+.top{transition:box-shadow .3s,background-color .3s}
+.top.scrolled{box-shadow:0 8px 24px -18px rgba(29,20,36,.5)}
+.serv{position:relative;isolation:isolate;transition:color .35s}
+.serv::before{content:"";position:absolute;inset:0 -16px;background:var(--violeta);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:-1;border-radius:4px}
+@media(hover:hover){.serv:hover{color:#fff}.serv:hover::before{transform:scaleX(1)}.serv:hover .ideal{color:#E2D3EC}.serv:hover .tag{background:var(--amarillo);color:var(--tinta)}}
+.serv .ideal,.serv .tag{transition:color .35s,background-color .35s}
+.reel .ph img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){.reel:hover .ph img{transform:scale(1.06)}}
+.marquee{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);padding:6px 0}
+.mq-track{display:flex;gap:14px;width:max-content;animation:mq 38s linear infinite}
+.mq-track.rev{animation-direction:reverse;animation-duration:44s}
+.mq-track span{flex:none}
+.marquee:hover .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(calc(-50% - 7px))}}
+.brands-more{margin-top:14px}
+.stk{transition:transform .3s}
+.stk.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.stk.y.pop{animation-name:popy}
+@keyframes pop{0%{transform:scale(.85)}100%{transform:scale(1)}}
+@keyframes popy{0%{transform:rotate(-3deg) scale(.85)}100%{transform:rotate(-3deg) scale(1)}}
+.fab{animation:fabin .6s 1.4s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes fabin{from{transform:scale(0)}to{transform:scale(1)}}
+.fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #1F8F4E;animation:ring 2.4s 2.2s ease-out 2}
+@keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.7);opacity:0}}
+/* entrada del hero */
+.js .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em;margin-bottom:-.06em}
+.js .hero h1 .w>span{display:inline-block;transform:translateY(105%);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*70ms + .1s)}
+.js .hero .flip{opacity:0;animation:flipin .7s cubic-bezier(.3,1.5,.5,1) forwards;animation-delay:.75s}
+@keyframes flipin{from{opacity:0;transform:rotate(0) scale(.2)}to{opacity:1;transform:rotate(180deg) scale(1)}}
+@keyframes up{to{transform:none}}
+.js .hero .lead,.js .hero .ctas,.js .hero .where{opacity:0;animation:fade .8s cubic-bezier(.2,.8,.2,1) forwards}
+.js .hero .lead{animation-delay:.55s}.js .hero .ctas{animation-delay:.7s}.js .hero .where{animation-delay:.85s}
+.js .feed{opacity:0;animation:phone 1s cubic-bezier(.2,.8,.2,1) .3s forwards}
+.js .tape{transform:rotate(-8deg) translateX(-120%);animation:tape .8s cubic-bezier(.2,.9,.25,1.2) 1.1s forwards}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes phone{from{opacity:0;transform:translateY(60px) rotate(4deg)}to{opacity:1;transform:none}}
+@keyframes tape{to{transform:rotate(-8deg) translateX(0)}}
+/* aparición al hacer scroll */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0)*90ms)}
+.js .rv.in{opacity:1;transform:none}
+.js h2.rv{transform:translateY(40px)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv,.js .hero .lead,.js .hero .ctas,.js .hero .where,.js .feed,.js .hero .flip{opacity:1!important;transform:none!important}
+  .js .hero .flip{transform:rotate(180deg)!important}
+  .js .hero h1 .w>span{transform:none!important}
+  .js .tape{transform:rotate(-8deg)!important}
+}
 </style>
 </head>
 <body>
@@ -523,6 +578,72 @@ dialog::backdrop{background:rgba(29,20,36,.6)}
     render(); document.getElementById('brief').scrollIntoView(); $('#f-marca').focus({ preventScroll: true });
   });
   render();
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // título del hero palabra por palabra
+  var h1 = document.getElementById('h1'), flip = h1.querySelector('.flip'), i = 0;
+  [].slice.call(h1.childNodes).forEach(function (n) {
+    if (n.nodeType !== 3) return;
+    var frag = document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach(function (w) {
+      if (!w) return;
+      if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(' ')); return; }
+      var o = document.createElement('span'); o.className = 'w';
+      var t = document.createElement('span'); t.textContent = w; t.style.setProperty('--i', i++);
+      o.appendChild(t); frag.appendChild(o);
+    });
+    h1.replaceChild(frag, n);
+  });
+  h1.setAttribute('aria-label', 'Contenido que frena el scroll');
+  // header con sombra al bajar
+  var top = document.querySelector('.top');
+  window.addEventListener('scroll', function () { top.classList.toggle('scrolled', window.scrollY > 10); }, { passive: true });
+  // marcas en cinta (sin movimiento: quedan en lista)
+  var br = document.querySelector('.brands');
+  if (!calm && br) {
+    var names = [].slice.call(br.querySelectorAll('span:not(.more)'));
+    var more = br.querySelector('.more');
+    var mk = function (list, rev) {
+      var m = document.createElement('div'); m.className = 'marquee';
+      var tr = document.createElement('div'); tr.className = 'mq-track' + (rev ? ' rev' : '');
+      list.forEach(function (n) { tr.appendChild(n.cloneNode(true)); });
+      list.forEach(function (n) { var c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); tr.appendChild(c); });
+      m.appendChild(tr); return m;
+    };
+    var half = Math.ceil(names.length / 2);
+    var box = document.createElement('div'); box.className = 'brands-mq';
+    box.appendChild(mk(names.slice(0, half), false)); box.appendChild(mk(names.slice(half), true));
+    var mo = document.createElement('div'); mo.className = 'brands brands-more'; mo.appendChild(more);
+    box.appendChild(mo);
+    br.parentNode.replaceChild(box, br);
+  }
+  // aparición al hacer scroll
+  var sel = 'main section:not(.hero) h2, .sec-head p, .corp-head p, .serv, .reels, .num, .corp-grid>div, .corp-cta, .who .face, .who .txt, .brief form, .story, .kit .wrap>div, footer .wrap>div, .brands-mq .marquee, .brands-more, main section .pend';
+  var els = [].slice.call(document.querySelectorAll(sel)).filter(function (el) { return !el.parentNode.closest('.reels'); });
+  if (calm || !('IntersectionObserver' in window)) return;
+  els.forEach(function (el) {
+    el.classList.add('rv');
+    var sib = el.parentNode ? [].slice.call(el.parentNode.children).filter(function (c) { return c.matches(sel); }) : [];
+    el.style.setProperty('--d', Math.min(sib.indexOf(el), 5));
+  });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  els.forEach(function (el) { io.observe(el); });
+  // pequeño "pop" en los stickers de la historia
+  var last = {};
+  document.getElementById('bf').addEventListener('change', function () {
+    ['s-rubro', 's-serv', 's-obj', 's-cuando'].forEach(function (id) {
+      var el = document.getElementById(id), t = el.textContent;
+      if (last[id] !== undefined && last[id] !== t) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+      last[id] = t;
+    });
+  });
+  ['s-rubro', 's-serv', 's-obj', 's-cuando'].forEach(function (id) { last[id] = document.getElementById(id).textContent; });
 })();
 </script>
 </body>
