@@ -239,6 +239,11 @@
   .pack p { margin: 0; font-size: 14px; line-height: 21px; color: #B9D0DA; }
   .quote { margin: 6px 0 2px; padding: 4px 0 4px 14px; border-left: 3px solid #25D366; font-size: 14px; line-height: 22px; color: #12181C; }
   .quote cite { display: block; margin-top: 6px; font-style: normal; font-size: 13px; font-weight: 700; color: #1E6A89; }
+  .asis { margin-top: 22px; background: #FFFFFF; border: 2px solid #0B3D53; border-radius: 16px; padding: 18px; display: grid; gap: 10px; }
+  .asis h3 { margin: 0; font-size: 20px; font-weight: 800; color: #0B3D53; }
+  .asis p { margin: 0; font-size: 15px; line-height: 23px; color: #4B5760; }
+  .asis-link { justify-self: start; font-weight: 700; color: #0B3D53; }
+  @media (min-width: 900px) { .asis { grid-template-columns: 1.4fr 1fr; align-items: center; column-gap: 28px; } .asis-txt { grid-row: span 3; } }
   .price-foot { margin: 22px auto 0; max-width: 720px; text-align: center; font-size: 14px; line-height: 22px; color: #4B5760; }
 
   /* Casos */
@@ -763,6 +768,15 @@
           <span class="price">$299.000<small>Por separado: $330.000 + dominio</small></span>
           <p>Página + panel + tu dominio .com el primer año + 3 meses de mantenimiento.</p>
         </div>
+      </div>
+      <div class="asis reveal">
+        <div class="asis-txt">
+          <h3>Asistente de WhatsApp</h3>
+          <p>Responde precios, horarios y envíos con la información de tu negocio, a cualquier hora. Toma el pedido, el turno o el presupuesto y te avisa. Si no sabe algo, no inventa: te pasa la conversación.</p>
+        </div>
+        <span class="price"><small>Armado</small>$250.000<small>+ $60.000 por mes (IA, hosting y ajustes)</small></span>
+        <span class="svc-meta">Listo en 1 a 2 semanas, en tu número de WhatsApp</span>
+        <a class="asis-link" href="demo-asistente">Probá la demo del asistente</a>
       </div>
       <p class="price-foot reveal">Precios en pesos. Todo incluye una ronda de ajustes, publicación, explicación de uso y soporte el primer mes. Después, si querés, mantenimiento mensual desde $30.000.</p>
     </div>

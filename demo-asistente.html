@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo: asistente de WhatsApp con IA para comercios (ejemplo ficticio) · MARCEM</title>
+<meta name="description" content="Probá cómo responde un asistente de WhatsApp para comercios: precios, horarios y envíos con la información de tu negocio, toma pedidos y te avisa. Demo de MARCEM, San Nicolás.">
+<link rel="canonical" href="https://marcem.com.ar/demo-asistente">
+<meta name="theme-color" content="#16302A">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="MARCEM">
+<meta property="og:title" content="Demo: tu negocio responde aunque esté cerrado · MARCEM">
+<meta property="og:description" content="Un asistente de WhatsApp que responde con la información de tu negocio, toma el pedido y te avisa. Demo con datos ficticios.">
+<meta property="og:url" content="https://marcem.com.ar/demo-asistente">
+<meta property="og:image" content="https://marcem.com.ar/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Figtree:wght@400;500;600;700&display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Demo: asistente de WhatsApp con IA para comercios",
+  "url": "https://marcem.com.ar/demo-asistente",
+  "description": "Demo con datos ficticios de un asistente de WhatsApp que responde con la información del negocio, toma pedidos y deriva a una persona.",
+  "inLanguage": "es-AR",
+  "isPartOf": { "@type": "WebSite", "name": "MARCEM", "url": "https://marcem.com.ar/" },
+  "provider": { "@type": "LocalBusiness", "name": "MARCEM, soluciones digitales", "url": "https://marcem.com.ar/", "telephone": "+5493364626434", "address": { "@type": "PostalAddress", "addressLocality": "San Nicolás de los Arroyos", "addressRegion": "Buenos Aires", "addressCountry": "AR" } }
+}
+</script>
+<style>
+  :root {
+    --niebla: #EEF0EA;     /* vereda de noche, clara */
+    --tinta: #16302A;      /* verde botella profundo */
+    --botella: #1E5A49;
+    --menta: #DDF2E3;      /* burbuja del asistente */
+    --neon: #FF6B35;       /* cartel ABIERTO */
+    --neon-suave: #FFE3D6;
+    --persiana: #A8B2AD;
+    --gris: #56625D;
+    --linea: #D3D9D4;
+    --blanco: #FFFFFF;
+    --wa: #25D366;
+    --disp: "Unbounded", "Arial Black", "Segoe UI", system-ui, sans-serif;
+    --sans: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--niebla); color: var(--tinta); font-family: var(--sans); font-size: 16px; line-height: 1.5; overflow-x: hidden; }
+  button, input, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--neon); outline-offset: 2px; }
+  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+  /* Barra demo */
+  .demo-bar { background: var(--tinta); color: #E7EFEA; font-size: 13px; text-align: center; padding: 8px 16px; }
+  .demo-bar a { color: #FFFFFF; font-weight: 700; }
+
+  /* Selector de vistas */
+  .views { position: sticky; top: 0; z-index: 20; background: rgba(238,240,234,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--linea); }
+  .views .wrap { display: flex; gap: 6px; padding-top: 8px; padding-bottom: 8px; }
+  .view-btn { flex: 1; max-width: 260px; border: 2px solid var(--tinta); background: transparent; border-radius: 999px; padding: 8px 12px; font-weight: 700; font-size: 14px; }
+  .view-btn[aria-selected="true"] { background: var(--tinta); color: #fff; }
+  .view-btn .dot { display: inline-block; min-width: 20px; padding: 0 6px; border-radius: 10px; background: var(--neon); color: #fff; font-size: 12px; margin-left: 4px; }
+  .view-btn .dot[hidden] { display: none; }
+
+  /* Hero: la persiana baja, el cartel sigue prendido */
+  .hero { position: relative; overflow: hidden; background: repeating-linear-gradient(180deg, #C3CBC6 0 9px, var(--persiana) 9px 11px); color: var(--tinta); }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(238,240,234,.0) 0%, rgba(238,240,234,.85) 78%, var(--niebla) 100%); pointer-events: none; }
+  .hero .wrap { position: relative; z-index: 1; padding-top: 28px; padding-bottom: 22px; }
+  .sign { display: inline-flex; align-items: center; gap: 10px; background: var(--tinta); border-radius: 12px; padding: 10px 14px; box-shadow: 0 10px 30px rgba(22,48,42,.25); }
+  .sign b { font-family: var(--disp); font-size: clamp(20px, 6vw, 30px); letter-spacing: .06em; color: var(--neon); text-shadow: 0 0 8px rgba(255,107,53,.7), 0 0 22px rgba(255,107,53,.45); }
+  .sign span { color: #C9D8D0; font-size: 13px; line-height: 1.25; }
+  .sign .clock { font-variant-numeric: tabular-nums; color: #fff; font-weight: 700; font-size: 15px; display: block; }
+  @media (prefers-reduced-motion: no-preference) {
+    .sign b { animation: flicker 6s infinite; }
+    @keyframes flicker { 0%, 92%, 100% { opacity: 1; } 93% { opacity: .35; } 94% { opacity: 1; } 96% { opacity: .55; } 97% { opacity: 1; } }
+  }
+  .hero h1 { font-family: var(--disp); font-weight: 700; font-size: clamp(26px, 7vw, 46px); line-height: 1.08; margin: 18px 0 10px; max-width: 760px; }
+  .hero p.lead { margin: 0; max-width: 620px; font-size: 17px; color: #22403A; font-weight: 500; }
+
+  /* Rubros */
+  .rubros { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .rubro { border: 1.5px solid var(--tinta); background: var(--blanco); border-radius: 10px; padding: 8px 12px; font-weight: 600; font-size: 14px; }
+  .rubro[aria-pressed="true"] { background: var(--neon); border-color: var(--neon); color: #fff; }
+
+  /* Vista cliente */
+  .stage { display: grid; grid-template-columns: 1fr; gap: 18px; padding-top: 8px; padding-bottom: 36px; }
+  .stage > * { min-width: 0; }
+  @media (min-width: 900px) { .stage { grid-template-columns: 420px 1fr; align-items: start; } }
+
+  .phone { background: #0F1F1B; border-radius: 30px; padding: 10px; box-shadow: 0 18px 40px rgba(22,48,42,.25); width: 100%; max-width: 420px; margin: 0 auto; }
+  .screen { background: #F4F1EA; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; height: min(640px, 78vh); min-height: 460px; }
+  .chat-head { background: var(--tinta); color: #fff; display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--neon); display: grid; place-items: center; font-family: var(--disp); font-size: 15px; color: #fff; flex: none; }
+  .chat-head b { display: block; font-size: 15px; line-height: 1.2; }
+  .chat-head small { color: #B9CFC4; font-size: 12px; }
+  .chat { flex: 1; overflow-y: auto; padding: 12px 10px; display: flex; flex-direction: column; gap: 6px; }
+  .msg { max-width: 84%; padding: 7px 10px 6px; border-radius: 12px; font-size: 15px; line-height: 1.38; white-space: pre-line; overflow-wrap: anywhere; box-shadow: 0 1px 0 rgba(0,0,0,.06); }
+  .msg time { display: block; text-align: right; font-size: 11px; color: #6B7772; margin-top: 2px; }
+  .msg.in { align-self: flex-start; background: var(--blanco); border-top-left-radius: 4px; }
+  .msg.bot { align-self: flex-end; background: var(--menta); border-top-right-radius: 4px; }
+  .msg.owner { align-self: flex-end; background: #FFF4C7; border-top-right-radius: 4px; }
+  .msg .who { display: block; font-size: 11px; font-weight: 700; color: var(--botella); margin-bottom: 1px; }
+  .msg.owner .who { color: #8A5A00; }
+  .sys { align-self: center; background: #E3E7E2; color: #3F4B46; font-size: 12.5px; border-radius: 8px; padding: 5px 10px; text-align: center; max-width: 92%; }
+  .sys button { border: 0; background: none; color: var(--botella); font-weight: 700; text-decoration: underline; padding: 0 2px; }
+  .typing { align-self: flex-end; background: var(--menta); border-radius: 12px; padding: 8px 12px; font-size: 13px; color: var(--gris); }
+  .chips { display: flex; gap: 6px; overflow-x: auto; padding: 8px 10px 4px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; border: 1.5px solid var(--botella); background: #fff; color: var(--botella); border-radius: 999px; padding: 5px 11px; font-size: 13.5px; font-weight: 600; }
+  .composer { display: flex; gap: 8px; padding: 8px 10px 10px; background: #F4F1EA; }
+  .composer input { flex: 1; min-width: 0; border: 1px solid var(--linea); border-radius: 22px; padding: 10px 14px; background: #fff; font-size: 16px; }
+  .composer button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--botella); color: #fff; font-size: 18px; flex: none; }
+
+  /* Lo que hizo el asistente */
+  .side h2 { font-family: var(--disp); font-size: clamp(19px, 4.6vw, 24px); line-height: 1.2; margin: 6px 0 8px; }
+  .side > p { margin: 0 0 12px; color: var(--gris); }
+  .log { list-style: none; margin: 0; padding: 0; border-left: 3px solid var(--tinta); }
+  .log li { padding: 8px 0 8px 14px; border-bottom: 1px dashed var(--linea); font-size: 14.5px; }
+  .log li b { display: block; font-size: 13px; color: var(--botella); }
+  .log li.warn b { color: #B4421A; }
+  .log li.hot b { color: var(--neon); }
+  .log .empty { color: var(--gris); }
+  .notif { margin-top: 16px; border-radius: 14px; background: var(--tinta); color: #fff; padding: 12px 14px; display: none; }
+  .notif.show { display: block; }
+  .notif small { color: #B9CFC4; display: block; font-size: 12px; }
+  .notif p { margin: 4px 0 0; font-size: 14.5px; white-space: pre-line; }
+  .rules { margin-top: 18px; display: grid; gap: 8px; }
+  .rule { background: #fff; border-radius: 10px; padding: 10px 12px; border: 1px solid var(--linea); font-size: 14.5px; }
+  .rule strong { display: block; }
+
+  /* Panel */
+  .panel { padding-top: 18px; padding-bottom: 40px; }
+  .panel h2 { font-family: var(--disp); font-size: clamp(21px, 5.4vw, 30px); line-height: 1.15; margin: 0 0 6px; }
+  .panel > .wrap > p { margin: 0 0 18px; color: var(--gris); max-width: 680px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+  .stat { background: #fff; border: 1px solid var(--linea); border-radius: 12px; padding: 10px; }
+  .stat b { display: block; font-family: var(--disp); font-size: clamp(20px, 6vw, 30px); line-height: 1.1; }
+  .stat span { font-size: 12.5px; color: var(--gris); line-height: 1.25; display: block; }
+  .stat.hot b { color: var(--neon); }
+  .cols { display: grid; gap: 20px; }
+  @media (min-width: 900px) { .cols { grid-template-columns: 1.1fr 1fr; align-items: start; } }
+  .box h3 { font-size: 17px; margin: 0 0 10px; }
+  .conv { background: #fff; border: 1px solid var(--linea); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+  .conv-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .conv-top b { font-size: 15px; }
+  .tag { font-size: 12px; font-weight: 700; border-radius: 6px; padding: 2px 7px; white-space: nowrap; }
+  .tag.ok { background: var(--menta); color: var(--botella); }
+  .tag.hot { background: var(--neon-suave); color: #A23A10; }
+  .tag.der { background: #FFF1C2; color: #7A5200; }
+  .conv p { margin: 4px 0 0; font-size: 14px; color: #33433D; white-space: pre-line; }
+  .conv .act { margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .btn { border: 0; border-radius: 9px; padding: 8px 12px; font-weight: 700; font-size: 14px; background: var(--tinta); color: #fff; }
+  .btn.ghost { background: transparent; color: var(--tinta); border: 1.5px solid var(--tinta); }
+  .ficha { background: #fff; border: 1px solid var(--linea); border-radius: 12px; padding: 12px; }
+  .ficha label { display: block; font-size: 13px; font-weight: 700; margin: 10px 0 4px; }
+  .ficha label:first-child { margin-top: 0; }
+  .ficha input, .ficha textarea { width: 100%; border: 1px solid var(--linea); border-radius: 8px; padding: 8px 10px; font-size: 16px; background: #FBFCFA; }
+  .ficha textarea { min-height: 64px; resize: vertical; }
+  .item-row { display: grid; grid-template-columns: 1fr 120px; gap: 6px; align-items: center; margin-bottom: 6px; }
+  .item-row span { font-size: 14px; }
+  .ficha-note { font-size: 13px; color: var(--gris); margin: 10px 0 0; }
+  .saved { font-size: 13px; color: var(--botella); font-weight: 700; min-height: 20px; margin-top: 6px; }
+
+  /* Cierre */
+  .close { background: var(--tinta); color: #E7EFEA; padding: 32px 0 40px; }
+  .close h2 { font-family: var(--disp); color: #fff; font-size: clamp(22px, 6vw, 34px); line-height: 1.15; margin: 0 0 10px; }
+  .close p { max-width: 640px; margin: 0 0 12px; }
+  .close ul { margin: 0 0 18px; padding-left: 20px; max-width: 640px; }
+  .close li { margin-bottom: 6px; }
+  .cta { display: inline-block; background: var(--neon); color: #fff; font-weight: 700; text-decoration: none; border: 0; border-radius: 12px; padding: 13px 18px; font-size: 16px; }
+  .fine { font-size: 13px; color: #A9BDB4; margin-top: 14px; }
+  .close a.back { color: #fff; }
+
+  /* Modal WhatsApp */
+  .modal { position: fixed; inset: 0; background: rgba(15,31,27,.6); display: none; align-items: flex-end; justify-content: center; z-index: 50; padding: 16px; }
+  .modal.open { display: flex; }
+  @media (min-width: 700px) { .modal { align-items: center; } }
+  .modal-card { background: #fff; color: var(--tinta); border-radius: 16px; padding: 18px; width: 100%; max-width: 460px; }
+  .modal-card h3 { margin: 0 0 8px; font-size: 18px; }
+  .modal-card pre { white-space: pre-wrap; font-family: var(--sans); background: var(--menta); border-radius: 10px; padding: 12px; margin: 0 0 12px; font-size: 15px; }
+  .modal-card .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .modal-card a { text-decoration: none; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="demo-bar">Demo con datos ficticios, hecha por <a href="/">MARCEM</a>. Los negocios, nombres y precios son de ejemplo.</div>
+
+<nav class="views" aria-label="Vistas de la demo">
+  <div class="wrap" role="tablist">
+    <button class="view-btn" role="tab" id="tab-cliente" aria-selected="true" aria-controls="vista-cliente">Lo que ve tu cliente</button>
+    <button class="view-btn" role="tab" id="tab-panel" aria-selected="false" aria-controls="vista-panel">Panel del negocio <span class="dot" id="panel-dot" hidden>0</span></button>
+  </div>
+</nav>
+
+<main>
+<section id="vista-cliente" role="tabpanel" aria-labelledby="tab-cliente">
+  <header class="hero">
+    <div class="wrap">
+      <div class="sign" aria-label="Cartel: abierto">
+        <b>ABIERTO</b>
+        <span><span class="clock" id="clock">23:47</span>el local cerró hace rato</span>
+      </div>
+      <h1>Tu negocio responde por WhatsApp aunque esté cerrado</h1>
+      <p class="lead">Un asistente que contesta precios, horarios y envíos con la información de tu negocio, toma el pedido y te avisa. Si no sabe algo, no inventa: te lo pasa a vos.</p>
+      <div class="rubros" role="group" aria-label="Elegí un negocio de ejemplo">
+        <button class="rubro" data-r="rotiseria" aria-pressed="true">Rotisería</button>
+        <button class="rubro" data-r="estetica" aria-pressed="false">Centro de estética</button>
+        <button class="rubro" data-r="corralon" aria-pressed="false">Corralón</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap stage">
+    <div class="phone">
+      <div class="screen">
+        <div class="chat-head">
+          <div class="avatar" id="av">LE</div>
+          <div><b id="biz-name">Rotisería La Esquina (ejemplo)</b><small>Cuenta de empresa · responde el asistente</small></div>
+        </div>
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <div class="chips" id="chips" aria-label="Preguntas sugeridas"></div>
+        <form class="composer" id="composer" autocomplete="off">
+          <label for="txt" class="sr" hidden>Escribí tu mensaje</label>
+          <input id="txt" maxlength="300" placeholder="Escribí como un cliente…" aria-label="Escribí como si fueras un cliente">
+          <button type="submit" aria-label="Enviar">➤</button>
+        </form>
+      </div>
+    </div>
+
+    <aside class="side">
+      <h2>Lo que hizo el asistente</h2>
+      <p>Escribí como si fueras un cliente, o tocá una pregunta. Acá ves de dónde sacó cada respuesta.</p>
+      <ul class="log" id="log"><li class="empty">Todavía nada. Probá preguntar un precio, un horario o hacer un pedido.</li></ul>
+      <div class="notif" id="notif" role="status"><small id="notif-h">Aviso al WhatsApp del dueño</small><p id="notif-p"></p></div>
+      <div class="rules">
+        <div class="rule"><strong>Responde solo con tu información</strong>Precios, horarios, zonas y preguntas frecuentes que cargás vos. Nada de charla de cualquier tema.</div>
+        <div class="rule"><strong>Si no sabe, te lo pasa</strong>No inventa precios ni promete cosas. Deriva la conversación y se calla hasta que vos la retomes.</div>
+        <div class="rule"><strong>No confirma ni cobra solo</strong>Toma los datos del pedido o del turno y te lo deja listo para que vos lo confirmes.</div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="vista-panel" role="tabpanel" aria-labelledby="tab-panel" hidden>
+  <div class="panel">
+    <div class="wrap">
+      <h2 id="panel-title">Panel de La Esquina</h2>
+      <p>Lo que pasó en tu WhatsApp mientras no mirabas. Si cambiás un precio en la ficha, el asistente lo usa en la próxima respuesta.</p>
+      <div class="stats">
+        <div class="stat"><b id="st-total">0</b><span>conversaciones esta semana</span></div>
+        <div class="stat"><b id="st-solas">0</b><span>resueltas solas</span></div>
+        <div class="stat hot"><b id="st-hot">0</b><span>para vos (pedidos y derivadas)</span></div>
+      </div>
+      <div class="cols">
+        <div class="box">
+          <h3>Conversaciones</h3>
+          <div id="convs"></div>
+        </div>
+        <div class="box">
+          <h3>Ficha del negocio</h3>
+          <form class="ficha" id="ficha"></form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="close">
+  <div class="wrap">
+    <h2>¿Te sirve uno así para tu negocio?</h2>
+    <p>Lo armo con la información de tu negocio, en tu número de WhatsApp, en una o dos semanas. Antes te lo dejo probar con tus preguntas de todos los días.</p>
+    <ul>
+      <li>Responde las consultas repetidas a cualquier hora.</li>
+      <li>Te pasa los pedidos, turnos o presupuestos con los datos completos.</li>
+      <li>Vos seguís usando WhatsApp en tu celular y retomás cualquier chat cuando quieras.</li>
+      <li>Cada mes reviso las conversaciones y ajusto lo que haga falta.</li>
+    </ul>
+    <button class="cta" id="cta">Quiero un asistente así</button>
+    <p class="fine">Esta demo funciona sin conexión a WhatsApp y con respuestas de ejemplo. El asistente real usa inteligencia artificial limitada a la información de tu negocio, conectado a tu número con la plataforma oficial de WhatsApp. Los mensajes de WhatsApp los cobra Meta directo a tu cuenta. <a class="back" href="/">Volver a MARCEM</a></p>
+  </div>
+</section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-h">
+  <div class="modal-card">
+    <h3 id="modal-h">Este es el mensaje que me llegaría</h3>
+    <pre id="modal-msg"></pre>
+    <div class="row">
+      <a class="cta" id="modal-go" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
+      <button class="btn ghost" id="modal-x">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var WA = '5493364626434';
+  var $ = function (id) { return document.getElementById(id); };
+  var money = function (n) { return '$' + Number(n).toLocaleString('es-AR'); };
+  var norm = function (s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ ]/g, ' ').replace(/\s+/g, ' ').trim(); };
+
+  // ---------- Fichas de negocio (ficticias) ----------
+  var FICHAS = {
+    rotiseria: {
+      name: 'Rotisería La Esquina (ejemplo)', short: 'La Esquina', av: 'LE', owner: 'Diego',
+      horario: 'Martes a domingo de 11 a 14:30 y de 19:30 a 23:30. Lunes cerrado.',
+      direccion: 'Av. Ejemplo 1234 (dirección de ejemplo).',
+      pagos: 'Efectivo, transferencia y Mercado Pago. Tarjeta solo en el local.',
+      envios: 'Envío a domicilio de 20 a 23 hs. Centro $1.500, resto de la ciudad $2.500 (precios de ejemplo). Pedido mínimo $10.000.',
+      items: [
+        { k: 'pollo', n: 'Pollo entero al spiedo', p: 14500, kw: ['pollo', 'spiedo', 'pollos'] },
+        { k: 'medio', n: 'Medio pollo', p: 8000, kw: ['medio pollo', 'medio'] },
+        { k: 'papas', n: 'Papas fritas (porción grande)', p: 5200, kw: ['papa', 'papas', 'fritas'] },
+        { k: 'empanadas', n: 'Docena de empanadas', p: 16800, kw: ['empanada', 'empanadas', 'docena'] },
+        { k: 'mila', n: 'Milanesa napolitana con guarnición', p: 9900, kw: ['milanesa', 'milanesas', 'mila', 'napolitana'] }
+      ],
+      faq: [
+        { kw: ['sin tacc', 'celiaco', 'celiaca', 'gluten'], a: 'No tenemos cocina libre de gluten, así que no podemos garantizar platos sin TACC.' },
+        { kw: ['vegetariano', 'vegano', 'sin carne'], a: 'Opciones sin carne: empanadas de verdura y de humita, y tarta de calabaza (consultá disponibilidad del día).' }
+      ],
+      lead: { label: 'pedido', trig: ['pedido', 'pedir', 'encargar', 'encargo', 'reservar', 'quiero', 'mandame', 'traeme'],
+        q1: '¡Dale! ¿Qué te gustaría encargar?', q2: '¿Lo retirás o te lo enviamos? ¿Para qué hora?', q3: '¿A nombre de quién lo anoto?',
+        done: function (d, f) { return 'Listo, ' + d.name + '. Le pasé tu pedido a ' + f.owner + ' para que te lo confirme:\n• ' + d.a1 + '\n• ' + d.a2 + '\nTe escribe en unos minutos con el total.'; } },
+      chips: ['¿Hasta qué hora abren?', '¿Cuánto sale el pollo?', '¿Hacen envíos?', 'Quiero hacer un pedido', '¿Tienen sin TACC?', '¿Puedo pagar con cripto?'],
+      seed: [
+        { n: 'Marina (ejemplo)', t: 'ok', s: 'Preguntó horario del domingo. Respondido solo.' },
+        { n: 'Carlos (ejemplo)', t: 'hot', s: 'Pedido: 2 pollos + papas grandes, envío a las 21:30.' },
+        { n: 'Sofía (ejemplo)', t: 'ok', s: 'Preguntó precio de la docena de empanadas. Respondido solo.' },
+        { n: 'Ramiro (ejemplo)', t: 'der', s: 'Preguntó si hacen catering para 80 personas. Derivado: no estaba en la ficha.' }
+      ]
+    },
+    estetica: {
+      name: 'Estudio Piel (ejemplo)', short: 'Estudio Piel', av: 'EP', owner: 'Laura',
+      horario: 'Lunes a viernes de 9 a 19 y sábados de 9 a 13, con turno.',
+      direccion: 'Calle Ejemplo 456, 1° B (dirección de ejemplo).',
+      pagos: 'Efectivo, transferencia y Mercado Pago. Para reservar se pide una seña del 30%.',
+      envios: 'No hacemos atención a domicilio. Todos los tratamientos son en el estudio.',
+      items: [
+        { k: 'limpieza', n: 'Limpieza facial profunda', p: 28000, kw: ['limpieza', 'facial', 'cutis'] },
+        { k: 'peeling', n: 'Peeling químico', p: 35000, kw: ['peeling', 'manchas'] },
+        { k: 'laser', n: 'Depilación láser, zona chica', p: 18000, kw: ['laser', 'depilacion', 'depilar', 'axilas', 'bozo'] },
+        { k: 'dermaplaning', n: 'Dermaplaning', p: 24000, kw: ['dermaplaning'] },
+        { k: 'masaje', n: 'Masaje descontracturante (50 min)', p: 26000, kw: ['masaje', 'masajes', 'descontracturante'] }
+      ],
+      faq: [
+        { kw: ['embarazada', 'embarazo', 'lactancia'], a: 'Durante el embarazo o la lactancia algunos tratamientos no se hacen. Laura lo evalúa en una consulta antes de darte turno.' },
+        { kw: ['cuantas sesiones', 'sesiones'], a: 'Depende de cada piel. En la primera visita Laura te arma un plan con la cantidad de sesiones.' }
+      ],
+      lead: { label: 'turno', trig: ['turno', 'turnos', 'reservar', 'agendar', 'sacar', 'quiero', 'disponibilidad', 'lugar'],
+        q1: '¡Genial! ¿Qué tratamiento te gustaría hacerte?', q2: '¿Qué días y horarios te quedan cómodos?', q3: '¿Me decís tu nombre?',
+        done: function (d, f) { return 'Gracias, ' + d.name + '. Le pasé tu pedido de turno a ' + f.owner + ':\n• ' + d.a1 + '\n• ' + d.a2 + '\nElla te confirma el horario y te pasa los datos para la seña.'; } },
+      chips: ['¿Cuánto sale la limpieza facial?', '¿Qué horarios tienen?', 'Quiero sacar turno', '¿Cómo se paga la seña?', 'Estoy embarazada, ¿puedo hacerme un peeling?', '¿Me hacen botox?'],
+      seed: [
+        { n: 'Agustina (ejemplo)', t: 'hot', s: 'Turno: limpieza facial, jueves o viernes a la tarde.' },
+        { n: 'Belén (ejemplo)', t: 'ok', s: 'Preguntó precio de depilación láser. Respondido solo.' },
+        { n: 'Lucía (ejemplo)', t: 'der', s: 'Pidió hablar con Laura por una alergia. Derivado.' },
+        { n: 'Paula (ejemplo)', t: 'ok', s: 'Preguntó dirección y horario del sábado. Respondido solo.' }
+      ]
+    },
+    corralon: {
+      name: 'Corralón Los Andes (ejemplo)', short: 'Los Andes', av: 'LA', owner: 'Ramón',
+      horario: 'Lunes a viernes de 7:30 a 12:30 y de 14 a 18. Sábados de 8 a 13.',
+      direccion: 'Ruta Ejemplo km 3 (dirección de ejemplo).',
+      pagos: 'Efectivo, transferencia y tarjeta de crédito hasta 3 cuotas sin interés (ejemplo).',
+      envios: 'Entregas en camión de lunes a sábado. Dentro de la ciudad gratis desde $150.000; si no, $9.000 (precios de ejemplo).',
+      items: [
+        { k: 'cemento', n: 'Bolsa de cemento 50 kg', p: 11200, kw: ['cemento', 'bolsa'] },
+        { k: 'arena', n: 'Arena gruesa, metro cúbico', p: 38000, kw: ['arena'] },
+        { k: 'ladrillo', n: 'Ladrillo hueco 12x18x33 (unidad)', p: 820, kw: ['ladrillo', 'ladrillos', 'hueco'] },
+        { k: 'cal', n: 'Bolsa de cal 25 kg', p: 7400, kw: ['cal'] },
+        { k: 'hierro', n: 'Hierro del 8 (barra 12 m)', p: 9600, kw: ['hierro', 'varilla', 'barra'] }
+      ],
+      faq: [
+        { kw: ['calcular', 'cuantos ladrillos', 'cuanto necesito', 'metros'], a: 'Pasame las medidas de la pared o de la obra y Ramón te arma la cantidad exacta en el presupuesto.' },
+        { kw: ['factura a', 'factura'], a: 'Hacemos factura A y B.' }
+      ],
+      lead: { label: 'presupuesto', trig: ['presupuesto', 'cotizar', 'cotizacion', 'pedido', 'necesito', 'quiero', 'encargar', 'comprar'],
+        q1: '¡Dale! Pasame la lista de materiales y cantidades que necesitás.', q2: '¿Lo retirás o te lo llevamos? Si es envío, ¿a qué zona y para qué día?', q3: '¿A nombre de quién armo el presupuesto?',
+        done: function (d, f) { return 'Perfecto, ' + d.name + '. Le pasé tu pedido de presupuesto a ' + f.owner + ':\n• ' + d.a1 + '\n• ' + d.a2 + '\nTe lo manda por acá con precios del día.'; } },
+      chips: ['¿Cuánto sale la bolsa de cemento?', '¿Hacen envíos?', 'Necesito un presupuesto', '¿Aceptan tarjeta?', '¿Hacen factura A?', '¿Tienen porcelanato 60x60?'],
+      seed: [
+        { n: 'Obra Mitre (ejemplo)', t: 'hot', s: 'Presupuesto: 40 bolsas de cemento, 3 m³ de arena, envío el lunes.' },
+        { n: 'Juan (ejemplo)', t: 'ok', s: 'Preguntó si abren el sábado. Respondido solo.' },
+        { n: 'Gabriel (ejemplo)', t: 'ok', s: 'Preguntó precio del hierro del 8. Respondido solo.' },
+        { n: 'Silvia (ejemplo)', t: 'der', s: 'Preguntó por una marca de sanitarios que no está en la ficha. Derivado.' }
+      ]
+    }
+  };
+
+  // ---------- Estado ----------
+  var state = { r: 'rotiseria', flow: null, paused: false, live: null, hotCount: 0 };
+  var minute = 47;
+  var t = function () { var h = 23 + Math.floor(minute / 60); var m = minute % 60; return String(h % 24).padStart(2, '0') + ':' + String(m).padStart(2, '0'); };
+
+  var chat = $('chat');
+  function scroll() { chat.scrollTop = chat.scrollHeight; }
+  function bubble(kind, text, who) {
+    var d = document.createElement('div'); d.className = 'msg ' + kind;
+    if (who) { var w = document.createElement('span'); w.className = 'who'; w.textContent = who; d.appendChild(w); }
+    d.appendChild(document.createTextNode(text));
+    var tm = document.createElement('time'); tm.textContent = t(); d.appendChild(tm);
+    chat.appendChild(d); scroll();
+  }
+  function sys(text, btnLabel, onClick) {
+    var d = document.createElement('div'); d.className = 'sys'; d.textContent = text;
+    if (btnLabel) { var b = document.createElement('button'); b.type = 'button'; b.textContent = btnLabel; b.addEventListener('click', onClick); d.appendChild(document.createTextNode(' ')); d.appendChild(b); }
+    chat.appendChild(d); scroll();
+  }
+  var logEl = $('log');
+  function log(kind, title, text) {
+    var e = logEl.querySelector('.empty'); if (e) e.remove();
+    var li = document.createElement('li'); if (kind) li.className = kind;
+    var b = document.createElement('b'); b.textContent = t() + ' · ' + title; li.appendChild(b);
+    li.appendChild(document.createTextNode(text)); logEl.insertBefore(li, logEl.firstChild);
+  }
+  function notify(text) { $('notif-h').textContent = 'Aviso al WhatsApp de ' + F().owner + ' (dueño)'; $('notif-p').textContent = text; $('notif').classList.add('show'); }
+  function F() { return FICHAS[state.r]; }
+
+  function botSay(text, delay) {
+    var ty = document.createElement('div'); ty.className = 'typing'; ty.textContent = 'escribiendo…';
+    chat.appendChild(ty); scroll();
+    setTimeout(function () { ty.remove(); bubble('bot', text, 'Asistente de ' + F().short); }, delay || 650);
+  }
+
+  // ---------- Motor de la demo (reglas sobre la ficha) ----------
+  function has(n, list) { return list.some(function (k) { return (' ' + n + ' ').indexOf(' ' + k + ' ') !== -1 || (k.indexOf(' ') !== -1 && n.indexOf(k) !== -1); }); }
+  function answer(raw) {
+    var f = F(), n = norm(raw);
+    if (!n) return;
+    minute += 1; updateClock();
+    if (state.paused) { log('warn', 'En pausa', 'El asistente no responde: la conversación está derivada a ' + f.owner + '.'); touchLive(raw); return; }
+
+    if (state.flow) {
+      // si en medio del pedido hace una pregunta, la responde y retoma
+      if ((raw.indexOf('?') !== -1 || /^(cuanto|cuantos|donde|hasta que|a que hora|tienen|hacen|aceptan|abren)\b/.test(n)) && !has(n, ['cancelar', 'cancela'])) {
+        var saved = state.flow; state.flow = null; state.aside = true; reply(raw, n); state.aside = false;
+        if (!state.flow && !state.paused) { state.flow = saved; var qs = [null, F().lead.q1, F().lead.q2, F().lead.q3]; setTimeout(function () { botSay('Sigo con tu ' + F().lead.label + ': ' + qs[saved.step].replace(/^¡[^!]*!\s*/, '')); }, 700); }
+        return;
+      }
+      return flowStep(raw, n);
+    }
+    reply(raw, n);
+  }
+  function reply(raw, n) {
+    var f = F();
+
+    if (has(n, ['humano', 'persona', 'hablar con', 'dueño', 'dueno', 'encargado', 'alguien'])) return derive(raw, 'pidió hablar con una persona');
+
+    // preguntas frecuentes propias
+    for (var i = 0; i < f.faq.length; i++) if (has(n, f.faq[i].kw)) { botSay(f.faq[i].a); log('', 'Ficha › Preguntas frecuentes', 'Respondió con una pregunta frecuente cargada.'); touchLive(raw, 'ok'); return; }
+
+    // precio de un producto/servicio
+    var item = f.items.filter(function (it) { return has(n, it.kw); });
+    if (item.length) {
+      if (has(n, f.lead.trig)) return startFlow(raw, raw);
+      item.sort(function (a, b) { return b.kw[0].length - a.kw[0].length; });
+      var it = item[0];
+      botSay(it.n + ': ' + money(it.p) + ' (precio de ejemplo).' + (state.aside ? '' : '\n¿Querés que te tome el ' + f.lead.label + '?'));
+      log('', 'Ficha › Precios', 'Usó el precio cargado de "' + it.n + '".'); touchLive(raw, 'ok'); return;
+    }
+
+    if (has(n, f.lead.trig)) return startFlow(raw);
+    if (has(n, ['horario', 'horarios', 'hora', 'abren', 'abierto', 'cierran', 'atienden', 'sabado', 'domingo', 'lunes'])) { botSay(f.horario); log('', 'Ficha › Horarios', 'Respondió el horario cargado.'); touchLive(raw, 'ok'); return; }
+    if (has(n, ['donde', 'direccion', 'ubicacion', 'ubicados', 'quedan', 'local'])) { botSay(f.direccion); log('', 'Ficha › Dirección', 'Respondió la dirección cargada.'); touchLive(raw, 'ok'); return; }
+    if (has(n, ['pago', 'pagar', 'pagos', 'tarjeta', 'transferencia', 'efectivo', 'paga', 'mercado pago', 'cuotas', 'seña', 'sena'])) {
+      if (has(n, ['cripto', 'bitcoin', 'usdt', 'dolares'])) return derive(raw, 'medio de pago que no está en la ficha');
+      botSay(f.pagos); log('', 'Ficha › Medios de pago', 'Respondió los medios de pago cargados.'); touchLive(raw, 'ok'); return;
+    }
+    if (has(n, ['envio', 'envios', 'envian', 'delivery', 'domicilio', 'llevan', 'mandan', 'reparto'])) { botSay(f.envios); log('', 'Ficha › Envíos', 'Respondió las condiciones de envío cargadas.'); touchLive(raw, 'ok'); return; }
+    var generic = ['precio', 'precios', 'cuanto sale', 'cuanto salen', 'cuanto esta', 'que precios tienen', 'lista de precios', 'pasame precios', 'pasame los precios'];
+    if (has(n, ['cuanto', 'sale', 'salen', 'precio', 'cuesta', 'vale']) && generic.indexOf(n) === -1 && !has(n, ['lista', 'menu', 'carta', 'servicios', 'tratamientos', 'precios'])) return derive(raw, 'preguntó un precio que no está en la ficha');
+    if (has(n, ['precio', 'precios', 'cuanto', 'sale', 'lista', 'menu', 'carta', 'que tienen', 'servicios', 'tratamientos'])) {
+      botSay('Te paso algunos precios (de ejemplo):\n' + f.items.map(function (it) { return '• ' + it.n + ': ' + money(it.p); }).join('\n') + (state.aside ? '' : '\n¿Querés que te tome el ' + f.lead.label + '?'));
+      log('', 'Ficha › Precios', 'Mandó la lista de precios cargada.'); touchLive(raw, 'ok'); return;
+    }
+    if (has(n, ['hola', 'buenas', 'buen dia', 'buenos dias', 'buenas tardes', 'buenas noches'])) { botSay('¡Hola! ¿En qué te puedo ayudar? Te paso precios, horarios, envíos o te tomo el ' + f.lead.label + '.'); log('', 'Saludo', 'Saludó y ofreció opciones.'); touchLive(raw); return; }
+    if (has(n, ['gracias', 'genial', 'buenisimo', 'perfecto'])) { botSay('¡De nada! Cualquier cosa, escribime.'); log('', 'Cierre', 'Cerró la charla.'); touchLive(raw); return; }
+    if (['si', 'bueno', 'ok', 'dale', 'si dale', 'si por favor', 'dale si'].indexOf(n) !== -1) return startFlow(raw);
+
+    derive(raw, 'el dato no está en la ficha');
+  }
+
+  function derive(raw, why) {
+    var f = F();
+    botSay('Eso no lo tengo en mi información y no quiero decirte algo que no sea. Se lo paso a ' + f.owner + ', que te responde por acá apenas pueda.');
+    log('warn', 'Derivó a ' + f.owner, 'Motivo: ' + why + '. No inventó una respuesta y quedó en pausa en este chat.');
+    state.paused = true;
+    touchLive(raw, 'der', 'Derivado: ' + why + '. Mensaje: "' + raw.slice(0, 80) + '"');
+    notify('Consulta para vos (' + why + '):\n"' + raw.slice(0, 120) + '"');
+    setTimeout(function () { sys('El asistente quedó en pausa en este chat hasta que ' + f.owner + ' lo retome.', 'Reactivar (demo)', resume); }, 800);
+  }
+  function resume() { state.paused = false; sys('Asistente activo de nuevo.'); log('', 'Retomado', 'El asistente vuelve a responder en este chat.'); if (state.live && state.live.t === 'der') { state.live.t = 'ok'; renderPanel(); } }
+
+  function startFlow(raw, first) {
+    var f = F(); state.flow = { step: 1, d: {} };
+    if (first) { state.flow.d.a1 = first.trim().slice(0, 140); state.flow.step = 2; botSay('Anotado: "' + state.flow.d.a1 + '".\n' + f.lead.q2); }
+    else botSay(f.lead.q1); log('hot', 'Tomando ' + f.lead.label, 'Empezó a pedir los datos: qué, cuándo y nombre.'); touchLive(raw);
+  }
+  function flowStep(raw, n) {
+    var f = F(), fl = state.flow;
+    if (has(n, ['cancelar', 'cancela', 'nada', 'olvidate'])) { state.flow = null; botSay('Listo, lo dejamos ahí. ¿Te ayudo con otra cosa?'); log('', 'Cancelado', 'El cliente no siguió con el ' + f.lead.label + '.'); return; }
+    var clean = raw.trim().slice(0, 140);
+    if (fl.step === 1) { fl.d.a1 = clean; fl.step = 2; botSay(f.lead.q2); touchLive(raw); return; }
+    if (fl.step === 2) { fl.d.a2 = clean; fl.step = 3; botSay(f.lead.q3); touchLive(raw); return; }
+    if (fl.step === 3) {
+      fl.d.name = clean.replace(/^(soy|me llamo|a nombre de)\s+/i, '').slice(0, 40) || 'cliente';
+      state.flow = null;
+      botSay(f.lead.done(fl.d, f), 900);
+      var sum = cap(f.lead.label) + ': ' + fl.d.a1 + '\n' + fl.d.a2;
+      if (state.live) { state.live.n = fl.d.name; }
+      touchLive(raw, 'hot', sum);
+      log('hot', 'Avisó a ' + f.owner, 'Pedido completo enviado al dueño. No lo confirmó por su cuenta.');
+      setTimeout(function () { notify('Nuevo ' + f.lead.label + ' de ' + fl.d.name + ':\n• ' + fl.d.a1 + '\n• ' + fl.d.a2); }, 950);
+    }
+  }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  // conversación en vivo dentro del panel
+  function touchLive(raw, type, summary) {
+    if (!state.live) { state.live = { n: 'Vos (cliente de prueba)', t: 'ok', s: '', live: true }; }
+    if (type === 'hot' || type === 'der') { if (state.live.t !== 'hot' && state.live.t !== type) bumpDot(); state.live.t = type; }
+    state.live.s = summary || (state.live.t === 'ok' ? 'Último mensaje: "' + raw.slice(0, 80) + '". Respondido solo.' : state.live.s);
+    renderPanel();
+  }
+  function bumpDot() { state.hotCount += 1; var d = $('panel-dot'); d.textContent = state.hotCount; d.hidden = false; }
+
+  // ---------- Panel ----------
+  var TAG = { ok: ['ok', 'Resuelta sola'], hot: ['hot', 'Para confirmar'], der: ['der', 'Derivada a vos'] };
+  function renderPanel() {
+    var f = F(); $('panel-title').textContent = 'Panel de ' + f.short;
+    var list = (state.live ? [state.live] : []).concat(f.seed);
+    var box = $('convs'); box.textContent = '';
+    list.forEach(function (c) {
+      var el = document.createElement('div'); el.className = 'conv';
+      var top = document.createElement('div'); top.className = 'conv-top';
+      var b = document.createElement('b'); b.textContent = c.n; top.appendChild(b);
+      var tg = document.createElement('span'); tg.className = 'tag ' + TAG[c.t][0]; tg.textContent = TAG[c.t][1]; top.appendChild(tg);
+      el.appendChild(top);
+      var p = document.createElement('p'); p.textContent = c.s || 'Conversación en curso.'; el.appendChild(p);
+      if (c.live && (c.t === 'hot' || c.t === 'der')) {
+        var act = document.createElement('div'); act.className = 'act';
+        var r = document.createElement('button'); r.className = 'btn'; r.type = 'button'; r.textContent = 'Responder yo';
+        r.addEventListener('click', function () { ownerReply(); });
+        act.appendChild(r); el.appendChild(act);
+      }
+      box.appendChild(el);
+    });
+    var all = list.length, solas = list.filter(function (c) { return c.t === 'ok'; }).length;
+    $('st-total').textContent = 38 + all; $('st-solas').textContent = 31 + solas; $('st-hot').textContent = 7 + (all - solas);
+  }
+  function ownerReply() {
+    var f = F();
+    state.paused = true;
+    var txt = state.live.t === 'hot' ? '¡Hola! Soy ' + f.owner + '. Te confirmo: queda anotado. Ahora te paso el total.' : '¡Hola! Soy ' + f.owner + '. Te respondo yo, dame un minuto.';
+    bubble('owner', txt, f.owner + ' (dueño)');
+    state.live.t = 'ok'; state.live.s = 'Respondido por ' + f.owner + ' desde su celular.'; renderPanel();
+    log('', f.owner + ' tomó el chat', 'Respondió desde su WhatsApp. El asistente queda en pausa en esta conversación.');
+    showView('cliente');
+    setTimeout(function () { sys('El asistente está en pausa: ' + f.owner + ' tomó esta conversación.', 'Reactivar (demo)', resume); }, 400);
+  }
+
+  function renderFicha() {
+    var f = F(), form = $('ficha'); form.textContent = '';
+    function field(label, key, area) {
+      var l = document.createElement('label'); l.textContent = label; l.htmlFor = 'fx-' + key; form.appendChild(l);
+      var i = document.createElement(area ? 'textarea' : 'input'); i.id = 'fx-' + key; i.value = f[key]; i.maxLength = 300;
+      i.addEventListener('input', function () { f[key] = i.value.trim() || f[key]; saved(); }); form.appendChild(i);
+    }
+    field('Horarios', 'horario', true);
+    var l = document.createElement('label'); l.textContent = 'Precios (de ejemplo)'; form.appendChild(l);
+    f.items.forEach(function (it) {
+      var row = document.createElement('div'); row.className = 'item-row';
+      var s = document.createElement('span'); s.textContent = it.n; s.id = 'lbl-' + it.k; row.appendChild(s);
+      var i = document.createElement('input'); i.type = 'number'; i.min = '0'; i.max = '99999999'; i.step = '100'; i.inputMode = 'numeric'; i.value = it.p; i.setAttribute('aria-labelledby', 'lbl-' + it.k);
+      i.addEventListener('input', function () { var v = Math.round(Number(i.value)); if (isFinite(v) && v > 0 && v < 1e8) { it.p = v; saved(); } });
+      row.appendChild(i); form.appendChild(row);
+    });
+    field('Envíos', 'envios', true);
+    field('Medios de pago', 'pagos', true);
+    var note = document.createElement('p'); note.className = 'ficha-note'; note.textContent = 'Probá: cambiá un precio, volvé a "Lo que ve tu cliente" y preguntalo. En el asistente real, la ficha la actualizás vos o me la mandás y la actualizo yo.'; form.appendChild(note);
+    var sv = document.createElement('div'); sv.className = 'saved'; sv.id = 'saved'; sv.setAttribute('role', 'status'); form.appendChild(sv);
+  }
+  var svT; function saved() { var s = $('saved'); s.textContent = 'Guardado. El asistente ya usa el dato nuevo.'; clearTimeout(svT); svT = setTimeout(function () { s.textContent = ''; }, 2200); }
+  $('ficha').addEventListener('submit', function (e) { e.preventDefault(); });
+
+  // ---------- Rubro ----------
+  function loadRubro(r) {
+    state.r = r; state.flow = null; state.paused = false; state.live = null; state.hotCount = 0; $('panel-dot').hidden = true; minute = 47; updateClock();
+    var f = F();
+    document.querySelectorAll('.rubro').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.r === r)); });
+    $('biz-name').textContent = f.name; $('av').textContent = f.av;
+    chat.textContent = ''; logEl.textContent = '';
+    var li = document.createElement('li'); li.className = 'empty'; li.textContent = 'Todavía nada. Probá preguntar un precio, un horario o hacer un ' + f.lead.label + '.'; logEl.appendChild(li);
+    $('notif').classList.remove('show');
+    sys('Los mensajes son de ejemplo. Escribí como si fueras un cliente.');
+    bubble('bot', '¡Hola! Soy el asistente de ' + f.short + '. Te paso precios, horarios y envíos, o te tomo el ' + f.lead.label + ' y se lo paso a ' + f.owner + '. ¿Qué necesitás?', 'Asistente de ' + f.short);
+    var ch = $('chips'); ch.textContent = '';
+    f.chips.forEach(function (c) { var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = c; b.addEventListener('click', function () { send(c); }); ch.appendChild(b); });
+    renderPanel(); renderFicha();
+  }
+  document.querySelectorAll('.rubro').forEach(function (b) { b.addEventListener('click', function () { loadRubro(b.dataset.r); }); });
+
+  function send(text) {
+    text = String(text).slice(0, 300); if (!text.trim()) return;
+    bubble('in', text);
+    setTimeout(function () { answer(text); }, 250);
+  }
+  $('composer').addEventListener('submit', function (e) { e.preventDefault(); var i = $('txt'); send(i.value); i.value = ''; });
+
+  function updateClock() { $('clock').textContent = t(); }
+
+  // ---------- Vistas ----------
+  function showView(v) {
+    var cli = v === 'cliente';
+    $('vista-cliente').hidden = !cli; $('vista-panel').hidden = cli;
+    $('tab-cliente').setAttribute('aria-selected', String(cli)); $('tab-panel').setAttribute('aria-selected', String(!cli));
+    if (!cli) { state.hotCount = 0; $('panel-dot').hidden = true; renderPanel(); renderFicha(); }
+    window.scrollTo(0, 0);
+  }
+  $('tab-cliente').addEventListener('click', function () { showView('cliente'); });
+  $('tab-panel').addEventListener('click', function () { showView('panel'); });
+
+  // ---------- Cierre: mensaje a Marcelo (se muestra, no se envía solo) ----------
+  var modal = $('modal');
+  $('cta').addEventListener('click', function () {
+    var msg = 'Hola, Marcelo. Probé la demo del asistente de WhatsApp (' + F().short.replace(/\s*\(ejemplo\)/, '') + ') y quiero uno para mi negocio. ¿Me contás cómo sería?';
+    $('modal-msg').textContent = msg;
+    $('modal-go').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+    modal.classList.add('open'); $('modal-x').focus();
+  });
+  function closeModal() { modal.classList.remove('open'); $('cta').focus(); }
+  $('modal-x').addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+  loadRubro('rotiseria');
+})();
+</script>
+</body>
+</html>
