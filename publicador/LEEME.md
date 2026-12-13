@@ -25,7 +25,7 @@ Reglas de seguridad:
 python3 publicador/preparar.py /mnt/project-files/redes/plan-XXXX/   # convierte a JPEG y suma a la agenda
 node publicador/publicar.mjs simular                                  # valida la agenda
 IG_AHORA="2027-01-05 19:40" node publicador/publicar.mjs simular      # qué saldría a esa hora
-node --test publicador/test/
+node --test publicador/test/*.test.mjs
 ```
 
 El plan necesita `posts/<carpeta>/lamina-N.png`, `historias/AAAA-MM-DD_N_HHMM.png` y un `plan.json` con el texto,
