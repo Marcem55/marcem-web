@@ -1,0 +1,41 @@
+# Renueva cada lunes el token de Instagram (dura 60 días) y lo guarda de nuevo en el secreto IG_TOKEN.
+# Necesita el secreto GH_SECRETOS: un token de GitHub de grano fino, solo para este repo, con permiso
+# "Secrets: Read and write". Si falla, GitHub te avisa por mail y quedan varias semanas para arreglarlo.
+name: Instagram · renovar token
+
+on:
+  schedule:
+    - cron: '17 12 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: instagram-publicar   # no renovar mientras se está publicando
+  cancel-in-progress: false
+
+jobs:
+  renovar:
+    if: github.repository == 'Marcem55/marcem-web'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Renovar y guardar
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_SECRETOS }}
+          IG_TOKEN_NUEVO: ${{ runner.temp }}/ig-token
+        run: |
+          if [ -z "$IG_TOKEN" ] || [ -z "$GH_TOKEN" ]; then
+            echo "Faltan los secretos IG_TOKEN o GH_SECRETOS. No se renueva nada."
+            exit 0
+          fi
+          node publicador/publicar.mjs renovar
+          gh secret set IG_TOKEN --repo "$GITHUB_REPOSITORY" < "$IG_TOKEN_NUEVO"
+          rm -f "$IG_TOKEN_NUEVO"
+          echo "IG_TOKEN actualizado."

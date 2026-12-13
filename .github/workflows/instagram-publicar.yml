@@ -1,0 +1,59 @@
+# Publica en Instagram (@marcem.digital) lo que figura en publicador/agenda.json cuando llega su hora.
+# Corre cada 15 minutos. GitHub puede demorar las tareas programadas unos minutos.
+name: Instagram · publicar
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'verificar = revisa todo sin publicar · simular = muestra qué publicaría · publicar = publica lo pendiente'
+        type: choice
+        options: [verificar, simular, publicar]
+        default: verificar
+
+permissions:
+  contents: write   # solo para guardar el estado en la rama ig-estado
+
+concurrency:
+  group: instagram-publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: github.repository == 'Marcem55/marcem-web'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Traer el estado de lo ya publicado
+        run: |
+          git config user.name "marcem-publicador"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin ig-estado >/dev/null; then
+            git fetch --depth=1 origin ig-estado:refs/remotes/origin/ig-estado
+            git worktree add -B ig-estado .estado origin/ig-estado
+          else
+            git worktree add --orphan -b ig-estado .estado
+            # Esta rama solo guarda estado: que Vercel no la despliegue.
+            echo '{ "git": { "deploymentEnabled": false } }' > .estado/vercel.json
+            echo '{}' > .estado/estado.json
+            git -C .estado add vercel.json estado.json
+            git -C .estado commit -m "Estado inicial del publicador de Instagram"
+            git -C .estado push origin HEAD:ig-estado
+          fi
+
+      - name: Publicar
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_ESTADO: ${{ github.workspace }}/.estado/estado.json
+          IG_ESTADO_GIT: '1'
+          MODO: ${{ inputs.modo || 'publicar' }}
+        run: |
+          if [ -z "$IG_TOKEN" ] && [ "$MODO" != "simular" ]; then
+            echo "Todavía no está cargado el secreto IG_TOKEN. No se publica nada."
+            exit 0
+          fi
+          node publicador/publicar.mjs "$MODO"

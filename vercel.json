@@ -23,6 +23,11 @@
     {
       "source": "/(propuesta-.*|ficha|demo-estudio-juridico)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
+    {
+      "source": "/ig/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     }
-  ]
+  ],
+  "git": { "deploymentEnabled": { "ig-estado": false } }
 }
