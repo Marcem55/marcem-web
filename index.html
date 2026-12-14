@@ -198,7 +198,8 @@
   .rubros-head { display: flex; flex-direction: column; gap: 12px; max-width: 560px; }
   .rubros-head .sec-title { color: #FFFFFF; }
   .rubros-head .sec-sub { color: #B9D0DA; }
-  .chips { display: flex; align-items: center; gap: 8px; overflow-x: auto; margin: 0 -20px; padding: 2px 20px 8px; scrollbar-width: none; }
+  .chips { display: grid; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: max-content; gap: 8px; overflow-x: auto; margin: 0 -20px; padding: 2px 20px 8px; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .chips-hint { font-size: 12.5px; font-weight: 600; color: #8FAFBD; margin-top: -4px; }
   .chips::-webkit-scrollbar { display: none; }
   .chip { flex: none; display: inline-flex; align-items: center; box-sizing: border-box; min-height: 40px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.05); color: #D5E6ED; font: 600 14px/1.2 "Manrope", system-ui, sans-serif; cursor: pointer; transition: border-color 0.2s, background 0.2s, color 0.2s; }
   .chip:hover { border-color: rgba(255,255,255,0.45); color: #FFFFFF; }
@@ -228,6 +229,7 @@
   .price { font-size: 30px; line-height: 34px; font-weight: 800; color: #0B3D53; letter-spacing: -0.01em; }
   .price small { display: block; font-size: 13px; line-height: 18px; font-weight: 700; color: #6B7780; letter-spacing: 0; }
   .svc-meta { font-size: 13px; font-weight: 700; color: #1E6A89; }
+  .svc-easy { align-self: flex-start; font-size: 13px; font-weight: 700; color: #0B3D53; background: #E4EEF1; border-radius: 10px; padding: 6px 10px; }
   .svc-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 21px; color: #4B5760; }
   .svc-list li { padding-left: 18px; position: relative; }
   .svc-list li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 6px; height: 6px; border-radius: 2px; background: #8EC5DA; }
@@ -237,13 +239,13 @@
   .pack .price { color: #FFFFFF; }
   .pack .price small { color: #8EC5DA; }
   .pack p { margin: 0; font-size: 14px; line-height: 21px; color: #B9D0DA; }
+  .packs-head { margin: 36px 0 0; display: flex; flex-direction: column; gap: 4px; }
+  .packs-head h3 { margin: 0; font-size: 20px; font-weight: 800; color: #0B3D53; }
+  .packs-head p { margin: 0; font-size: 14px; line-height: 21px; color: #4B5760; }
+  .packs-head + .packs { margin-top: 14px; }
+  .pack-save { align-self: flex-start; font-size: 12px; font-weight: 800; color: #0B3D53; background: #8EC5DA; border-radius: 999px; padding: 4px 10px; }
   .quote { margin: 6px 0 2px; padding: 4px 0 4px 14px; border-left: 3px solid #25D366; font-size: 14px; line-height: 22px; color: #12181C; }
   .quote cite { display: block; margin-top: 6px; font-style: normal; font-size: 13px; font-weight: 700; color: #1E6A89; }
-  .asis { margin-top: 22px; background: #FFFFFF; border: 2px solid #0B3D53; border-radius: 16px; padding: 18px; display: grid; gap: 10px; }
-  .asis h3 { margin: 0; font-size: 20px; font-weight: 800; color: #0B3D53; }
-  .asis p { margin: 0; font-size: 15px; line-height: 23px; color: #4B5760; }
-  .asis-link { justify-self: start; font-weight: 700; color: #0B3D53; }
-  @media (min-width: 900px) { .asis { grid-template-columns: 1.4fr 1fr; align-items: center; column-gap: 28px; } .asis-txt { grid-row: span 3; } }
   .price-foot { margin: 22px auto 0; max-width: 720px; text-align: center; font-size: 14px; line-height: 22px; color: #4B5760; }
 
   /* Casos */
@@ -358,7 +360,8 @@
     .footer { flex-direction: row; justify-content: space-between; text-align: left; padding: 32px 120px 32px 48px; }
     .footer-meta { flex-direction: row; gap: 24px; }
     .fab { right: 28px; bottom: 28px; }
-    .chips { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; }
+    .chips { display: flex; flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; -webkit-mask-image: none; mask-image: none; }
+    .chips-hint { display: none; }
     .rubro-stage { flex-direction: row; align-items: center; gap: 48px; }
     .rubro-phone { width: 270px; }
     .rubro-actions { flex-direction: row; }
@@ -444,8 +447,8 @@
     <div class="nav-links">
       <a href="#cotizar" class="nav-link">Cotizá</a>
       <a href="#rubros" class="nav-link">Demos</a>
-      <a href="#servicios" class="nav-link">Precios</a>
       <a href="#casos" class="nav-link">Casos</a>
+      <a href="#servicios" class="nav-link">Precios</a>
       <a href="#proceso" class="nav-link">Proceso</a>
       <a href="#preguntas" class="nav-link">Preguntas</a>
     </div>
@@ -699,9 +702,10 @@
         <h2 class="sec-title">Elegí tu rubro y mirá cómo sería lo tuyo</h2>
         <p class="sec-sub">Cada demo está pensada para un tipo de negocio, con su propio estilo. Son ejemplos ficticios que podés tocar como si fueras tu cliente.</p>
         <div class="chips" role="group" aria-label="Rubros" id="rubro-chips"></div>
+        <span class="chips-hint" id="chips-hint" aria-hidden="true">Deslizá para ver más rubros →</span>
       </div>
       <div class="rubro-stage reveal">
-        <div class="rubro-phone"><div class="rubro-screen"><img id="rubro-img" src="rubro-dermatologa.jpg" alt="Captura de la demo ficticia: landing para dermatóloga" width="390" height="800"></div></div>
+        <div class="rubro-phone"><div class="rubro-screen"><img id="rubro-img" src="rubro-catalogo.jpg" alt="Captura de la demo ficticia: Rotisería Ejemplo" width="390" height="800"></div></div>
         <div class="rubro-info" aria-live="polite">
           <span class="rubro-kicker" id="rubro-kicker"></span>
           <h3 class="rubro-name" id="rubro-name"></h3>
@@ -716,75 +720,6 @@
     </div>
   </div>
 
-  <!-- SERVICIOS -->
-  <div id="servicios" class="sec" style="background: #F5F7F8;">
-    <div class="dots-bg"></div>
-    <div class="wrap layer">
-      <div class="sec-head reveal">
-        <span class="eyebrow">Servicios y precios</span>
-        <h2 class="sec-title">Qué te llevás, cuánto sale y cuándo está</h2>
-        <p class="sec-sub">Alcance cerrado desde el primer día. Nada de proyectos eternos ni presupuestos que crecen a mitad de camino.</p>
-      </div>
-      <div class="grid-3 reveal">
-        <div class="card svc">
-          <h3 style="margin: 0; font-size: 20px; font-weight: 800; color: #0B3D53;">Página</h3>
-          <span class="price"><small>Desde</small>$140.000</span>
-          <span class="svc-meta">Lista en 3 a 5 días</span>
-          <p style="margin: 0; font-size: 15px; line-height: 23px; color: #4B5760;">Una página que trae consultas, no solo para "estar".</p>
-          <ul class="svc-list">
-            <li>Landing para tu servicio o catálogo de productos</li>
-            <li>Tu cliente arma el pedido y te llega completo por WhatsApp</li>
-            <li>Calculadora o cotizador simple si tu negocio lo necesita</li>
-          </ul>
-        </div>
-        <div class="card svc">
-          <h3 style="margin: 0; font-size: 20px; font-weight: 800; color: #0B3D53;">Página + panel</h3>
-          <span class="price"><small>Desde</small>$240.000</span>
-          <span class="svc-meta">Lista en 7 a 10 días</span>
-          <p style="margin: 0; font-size: 15px; line-height: 23px; color: #4B5760;">La página, más un panel para manejarla vos sin depender de nadie.</p>
-          <ul class="svc-list">
-            <li>Cargás y editás productos, precios o stock desde el celular</li>
-            <li>O manejás tus turnos y reservas en un solo lugar</li>
-            <li>Los cambios se ven en la página al instante</li>
-          </ul>
-        </div>
-        <div class="card svc">
-          <h3 style="margin: 0; font-size: 20px; font-weight: 800; color: #0B3D53;">Sistema simple</h3>
-          <span class="price"><small>Desde</small>$350.000</span>
-          <span class="svc-meta">2 a 3 semanas, con entregas por partes</span>
-          <p style="margin: 0; font-size: 15px; line-height: 23px; color: #4B5760;">Para ordenar un proceso puntual de tu negocio, sin un sistema gigante que no vas a usar entero.</p>
-          <ul class="svc-list">
-            <li>Reparto, presupuestos, socios, órdenes de trabajo o ventas</li>
-            <li>Pensado para usarlo desde el celular</li>
-            <li>Precio final después de una charla sin cargo</li>
-          </ul>
-        </div>
-      </div>
-      <div class="packs reveal">
-        <div class="card pack">
-          <h3 style="margin: 0; font-size: 19px; font-weight: 800;">Pack Presencia</h3>
-          <span class="price">$199.000<small>Por separado: $230.000 + dominio</small></span>
-          <p>Página + tu dominio .com el primer año + 3 meses de mantenimiento.</p>
-        </div>
-        <div class="card pack">
-          <h3 style="margin: 0; font-size: 19px; font-weight: 800;">Pack Tienda</h3>
-          <span class="price">$299.000<small>Por separado: $330.000 + dominio</small></span>
-          <p>Página + panel + tu dominio .com el primer año + 3 meses de mantenimiento.</p>
-        </div>
-      </div>
-      <div class="asis reveal">
-        <div class="asis-txt">
-          <h3>Asistente de WhatsApp</h3>
-          <p>Responde precios, horarios y envíos con la información de tu negocio, a cualquier hora. Toma el pedido, el turno o el presupuesto y te avisa. Si no sabe algo, no inventa: te pasa la conversación.</p>
-        </div>
-        <span class="price"><small>Armado</small>$250.000<small>+ $60.000 por mes (IA, hosting y ajustes)</small></span>
-        <span class="svc-meta">Listo en 1 a 2 semanas, en tu número de WhatsApp</span>
-        <a class="asis-link" href="demo-asistente">Probá la demo del asistente</a>
-      </div>
-      <p class="price-foot reveal">Precios en pesos. Todo incluye una ronda de ajustes, publicación, explicación de uso y soporte el primer mes. Después, si querés, mantenimiento mensual desde $30.000.</p>
-    </div>
-  </div>
-
   <!-- CASOS -->
   <div id="casos" class="sec">
     <div class="wrap">
@@ -793,12 +728,24 @@
         <h2 class="sec-title">Casos reales</h2>
         <p class="sec-sub">Herramientas ya desarrolladas y en uso, no promesas.</p>
       </div>
+      <nav class="casos-nav reveal" aria-label="Secciones de casos">
+        <a href="#casos-clientes">Clientes</a>
+        <a href="#proyectos-propios">Proyectos propios</a>
+        <a href="#trabajando-ahora">Trabajando ahora</a>
+      </nav>
       <style>
         .cases-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
         .cases-2 .shot { height: 236px; }
         .shot-phones { display: flex; justify-content: center; gap: 14px; padding: 22px 20px 0; }
         .shot .shot-phones img, .shot-phones img { width: 126px; height: 100%; flex: none; border-radius: 16px 16px 0 0; }
         .case-wide { margin-top: 16px; }
+        .casos-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 24px; }
+        .casos-nav a { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; box-sizing: border-box; border-radius: 999px; border: 1px solid #C7DCE4; color: #0B3D53; font-size: 14px; font-weight: 700; text-decoration: none; background: #FFFFFF; }
+        .casos-nav a:hover { border-color: #1E6A89; }
+        .casos-sub { margin-top: 40px; display: flex; flex-direction: column; gap: 6px; }
+        .casos-sub h3 { margin: 0; font-size: 22px; font-weight: 800; color: #0B3D53; }
+        .casos-sub p { margin: 0; font-size: 15px; line-height: 23px; color: #4B5760; }
+        .casos-sub + .snc { margin-top: 18px; }
         .case-wide .shot-demo { height: 220px; }
         @media (min-width: 900px) {
           .cases-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
@@ -806,10 +753,11 @@
           .shot-phones img { width: 150px; }
           .case-wide { margin-top: 22px; flex-direction: row; }
           .case-wide .shot-demo { width: 340px; height: auto; min-height: 230px; flex: none; }
+          .case-wide > .shot { width: 340px; height: 240px; flex: none; }
           .case-wide .case-body { justify-content: center; padding: 28px 32px; }
         }
       </style>
-      <div class="cases-2 reveal">
+      <div id="casos-clientes" class="cases-2 reveal">
         <div class="card case">
           <div class="shot shot-phones"><img loading="lazy" src="caso-decolores.jpg" alt="Catálogo digital de DeColores en el celular"></div>
           <div class="case-body">
@@ -836,39 +784,19 @@
             </a>
           </div>
         </div>
-        <div class="card case">
-          <div class="shot"><img loading="lazy" src="planje.png" alt="Captura de Planje"></div>
-          <div class="case-body">
-            <span class="tag">Proyecto propio</span>
-            <div class="snc-head">
-              <img loading="lazy" src="caso-planje-logo.png" alt="Logo de Planje" width="96" height="96" style="border: 1px solid #DCE5EA;">
-              <h3 style="margin: 0; font-size: 19px; font-weight: 800; color: #12181C;">Planje</h3>
-            </div>
-            <p style="margin: 0; font-size: 14px; line-height: 21px; color: #4B5760;">Nació como un cotizador simple y hoy es un CRM/SaaS que usan comercios tecnológicos para ordenar sus procesos. Un ejemplo de cómo una herramienta acotada puede crecer con el negocio.</p>
-            <p style="margin: 0; font-size: 14px; line-height: 21px; color: #4B5760;">Hoy conecta ventas, compras, inventario, reparaciones, caja y cuentas corrientes, en pesos y dólares: cada operación se carga una vez y el resto se actualiza solo.</p>
-            <div class="snc-links">
-              <a href="https://planje.app/" target="_blank" rel="noopener" class="link-arrow">Ver planje.app
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-              </a>
-              <a href="https://www.instagram.com/planje.app/" target="_blank" rel="noopener" class="link-arrow">@planje.app
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-              </a>
-            </div>
-          </div>
-        </div>
-        <div class="card case">
-          <div class="shot"><img loading="lazy" src="calculadora.png" alt="Captura de la calculadora de cuotas con valores cargados"></div>
-          <div class="case-body">
-            <span class="tag">Caso real</span>
-            <h3 style="margin: 0; font-size: 19px; font-weight: 800; color: #12181C;">Calculadora de cuotas</h3>
-            <p style="margin: 0; font-size: 14px; line-height: 21px; color: #4B5760;">Una herramienta en uso para facilitar cálculos comerciales al instante, sin planillas ni cuentas a mano.</p>
-            <a href="https://v0-sales-calculator-app-nine.vercel.app/" target="_blank" rel="noopener" class="link-arrow">Probarla en vivo
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-            </a>
-          </div>
-        </div>
       </div>
 
+      <div class="card case case-wide reveal">
+        <div class="shot"><img loading="lazy" src="calculadora.png" alt="Captura de la calculadora de cuotas con valores cargados"></div>
+        <div class="case-body">
+          <span class="tag">Caso real</span>
+          <h3 style="margin: 0; font-size: 19px; font-weight: 800; color: #12181C;">Calculadora de cuotas</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 21px; color: #4B5760;">Una herramienta en uso para facilitar cálculos comerciales al instante, sin planillas ni cuentas a mano.</p>
+          <a href="https://v0-sales-calculator-app-nine.vercel.app/" target="_blank" rel="noopener" class="link-arrow">Probarla en vivo
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </a>
+        </div>
+      </div>
       <div class="card case case-wide reveal">
         <div class="case-body">
           <span class="tag">Caso real</span>
@@ -897,6 +825,30 @@
           .snc .case-body { justify-content: center; padding: 28px 32px; }
         }
       </style>
+      <div id="proyectos-propios" class="casos-sub reveal">
+        <h3>Proyectos propios</h3>
+        <p>Productos que armé y sostengo yo, de punta a punta.</p>
+      </div>
+      <div class="card case case-wide snc reveal">
+        <div class="shot"><img loading="lazy" src="planje.png" alt="Captura de Planje"></div>
+        <div class="case-body">
+          <span class="tag">Proyecto propio</span>
+          <div class="snc-head">
+            <img loading="lazy" src="caso-planje-logo.png" alt="Logo de Planje" width="96" height="96" style="border: 1px solid #DCE5EA;">
+            <h3 style="margin: 0; font-size: 19px; font-weight: 800; color: #12181C;">Planje</h3>
+          </div>
+          <p style="margin: 0; font-size: 14px; line-height: 21px; color: #4B5760;">Nació como un cotizador simple y hoy es un CRM/SaaS que usan comercios tecnológicos para ordenar sus procesos. Un ejemplo de cómo una herramienta acotada puede crecer con el negocio.</p>
+          <p style="margin: 0; font-size: 14px; line-height: 21px; color: #4B5760;">Hoy conecta ventas, compras, inventario, reparaciones, caja y cuentas corrientes, en pesos y dólares: cada operación se carga una vez y el resto se actualiza solo.</p>
+          <div class="snc-links">
+            <a href="https://planje.app/" target="_blank" rel="noopener" class="link-arrow">Ver planje.app
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+            <a href="https://www.instagram.com/planje.app/" target="_blank" rel="noopener" class="link-arrow">@planje.app
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
       <div class="card case snc reveal">
         <div class="shot-snc">
           <img loading="lazy" src="caso-sannicoclub-credencial.jpg" alt="San Nico Club: credencial de socio con código QR, datos de ejemplo" width="300" height="535">
@@ -932,9 +884,17 @@
         .wip-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 16px; }
         .wip-tag { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: #FFFFFF; color: #0B3D53; border: 1px solid #C7DCE4; }
         .wip-tag i { width: 7px; height: 7px; border-radius: 9px; background: #25D366; }
+        @media (max-width: 899px) {
+          .wip { margin-top: 28px; gap: 12px; }
+          .wip-grid { gap: 0; border: 1px solid #DDE3E6; border-radius: 18px; background: #F5F7F8; overflow: hidden; }
+          .wip-grid > .card { border: 0; border-radius: 0; padding: 16px 18px; gap: 4px !important; }
+          .wip-grid > .card + .card { border-top: 1px solid #DDE3E6; }
+          .wip-grid > .card:hover { transform: none; box-shadow: none; }
+          .wip-grid > .card h3 { font-size: 17px !important; }
+        }
         @media (min-width: 900px) { .wip-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; } }
       </style>
-      <div class="wip reveal">
+      <div id="trabajando-ahora" class="wip reveal">
         <div style="display: flex; flex-direction: column; gap: 6px;">
           <h3 style="margin: 0; font-size: 22px; font-weight: 800; color: #0B3D53;">Trabajando ahora</h3>
           <p style="margin: 0; font-size: 15px; line-height: 23px; color: #4B5760;">Negocios reales con los que estoy trabajando. Cuando cada proyecto esté publicado, se suma a los casos.</p>
@@ -960,6 +920,73 @@
           </div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- SERVICIOS -->
+  <div id="servicios" class="sec" style="background: #F5F7F8;">
+    <div class="dots-bg"></div>
+    <div class="wrap layer">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Servicios y precios</span>
+        <h2 class="sec-title">Qué te llevás, cuánto sale y cuándo está</h2>
+        <p class="sec-sub">Alcance cerrado desde el primer día. Nada de proyectos eternos ni presupuestos que crecen a mitad de camino.</p>
+      </div>
+      <div class="grid-3 reveal">
+        <div class="card svc">
+          <h3 style="margin: 0; font-size: 20px; font-weight: 800; color: #0B3D53;">Página</h3>
+          <span class="price"><small>Desde</small>$140.000</span>
+          <span class="svc-meta">Lista en 3 a 5 días</span>
+          <p style="margin: 0; font-size: 15px; line-height: 23px; color: #4B5760;">Una página que trae consultas, no solo para "estar".</p>
+          <ul class="svc-list">
+            <li>Landing para tu servicio o catálogo de productos</li>
+            <li>Tu cliente arma el pedido y te llega completo por WhatsApp</li>
+            <li>Calculadora o cotizador simple si tu negocio lo necesita</li>
+          </ul>
+        </div>
+        <div class="card svc">
+          <h3 style="margin: 0; font-size: 20px; font-weight: 800; color: #0B3D53;">Página + panel</h3>
+          <span class="price"><small>Desde</small>$240.000</span>
+          <span class="svc-meta">Lista en 7 a 10 días</span>
+          <p style="margin: 0; font-size: 15px; line-height: 23px; color: #4B5760;">La página, más un panel para manejarla vos sin depender de nadie.</p>
+          <span class="svc-easy">Se usa desde el celular, sin saber de sistemas. Te enseño en la entrega.</span>
+          <ul class="svc-list">
+            <li>Cargás y editás productos, precios o stock desde el celular</li>
+            <li>O manejás tus turnos y reservas en un solo lugar</li>
+            <li>Los cambios se ven en la página al instante</li>
+          </ul>
+        </div>
+        <div class="card svc">
+          <h3 style="margin: 0; font-size: 20px; font-weight: 800; color: #0B3D53;">Sistema simple</h3>
+          <span class="price"><small>Desde</small>$350.000</span>
+          <span class="svc-meta">2 a 3 semanas, con entregas por partes</span>
+          <p style="margin: 0; font-size: 15px; line-height: 23px; color: #4B5760;">Para ordenar un proceso puntual de tu negocio, sin un sistema gigante que no vas a usar entero.</p>
+          <ul class="svc-list">
+            <li>Reparto, presupuestos, socios, órdenes de trabajo o ventas</li>
+            <li>Pensado para usarlo desde el celular</li>
+            <li>Precio final después de una charla sin cargo</li>
+          </ul>
+        </div>
+      </div>
+      <div class="packs-head reveal">
+        <h3>Packs: todo junto y más barato</h3>
+        <p>La misma página, con tu dominio y los primeros meses de mantenimiento ya resueltos.</p>
+      </div>
+      <div class="packs reveal">
+        <div class="card pack">
+          <span class="pack-save">Ahorrás $31.000 + el dominio</span>
+          <h3 style="margin: 0; font-size: 19px; font-weight: 800;">Pack Presencia</h3>
+          <span class="price">$199.000<small>Por separado: $230.000 + dominio</small></span>
+          <p>Página + tu dominio .com el primer año + 3 meses de mantenimiento.</p>
+        </div>
+        <div class="card pack">
+          <span class="pack-save">Ahorrás $31.000 + el dominio</span>
+          <h3 style="margin: 0; font-size: 19px; font-weight: 800;">Pack Tienda</h3>
+          <span class="price">$299.000<small>Por separado: $330.000 + dominio</small></span>
+          <p>Página + panel + tu dominio .com el primer año + 3 meses de mantenimiento.</p>
+        </div>
+      </div>
+      <p class="price-foot reveal">Precios en pesos. Todo incluye una ronda de ajustes, publicación, explicación de uso y soporte el primer mes. Después, si querés, mantenimiento mensual desde $30.000.</p>
     </div>
   </div>
 
@@ -1067,7 +1094,7 @@
           <span class="eyebrow eyebrow-light">Sin compromiso</span>
           <h2 class="cta-title">Mirá tu negocio funcionando antes de decidir</h2>
           <p class="cta-text">Contame tu rubro y qué querés resolver. Te armo una muestra con el nombre de tu negocio y tus productos o servicios, y recién ahí decidís si avanzamos.</p>
-          <a href="https://wa.me/5493364626434?text=Hola%2C%20Marcelo.%20Quiero%20que%20me%20armes%20una%20muestra%20con%20mi%20negocio.%20Mi%20rubro%20es%3A%20" class="btn-wa" data-src="cierre">Quiero mi muestra</a>
+          <a href="https://wa.me/5493364626434?text=Hola%2C%20Marcelo.%20Quiero%20que%20me%20armes%20una%20muestra%20con%20mi%20negocio.%20Mi%20rubro%20es%3A%20" class="btn-wa" data-src="cierre">Pedir mi muestra sin compromiso</a>
           <span class="hero-note">Te respondo yo, el mismo día.</span>
         </div>
       </div>
@@ -1102,16 +1129,18 @@
 (function () {
   var WA = 'https://wa.me/5493364626434?text=';
   var rubros = [
+    { id: 'catalogo', chip: 'Comida', name: 'Rotisería Ejemplo', text: 'Tu cliente arma el pedido con cantidades y te llega en un solo mensaje, con el total.', demo: 'demo-catalogo', label: 'rotisería' },
+    { id: 'cosmetologa', chip: 'Cosmetología', name: 'Consultorio Ejemplo, cosmetóloga con turnos', text: 'Trabajos antes y después, turnos con seña y "Mis turnos" para reprogramar. En el panel: agenda, pagos y a qué clientas recordarles que vuelvan.', demo: 'demo-cosmetologa', label: 'cosmetología' },
+    { id: 'tienda', chip: 'Ropa y accesorios', name: 'Tienda Ejemplo', text: 'Eligen color, talle y cantidad, y te llega el pedido completo para confirmar stock.', demo: 'demo-tienda', label: 'tienda de ropa' },
+    { id: 'cotizador', chip: 'Servicios con presupuesto', name: 'Cerrajería Ejemplo 24hs', text: 'Tu cliente elige el servicio y el horario, ve el precio al instante y te confirma por WhatsApp.', demo: 'demo-cotizador', label: 'cotizador' },
     { id: 'dermatologa', chip: 'Consultorio', name: 'Dra. Ana Ejemplo, Dermatología', text: 'Tus pacientes ven los próximos turnos libres y te piden uno con el horario ya elegido.', demo: 'demo-dermatologa', label: 'consultorio' },
+    { id: 'turnos', chip: 'Turnos y agenda', name: 'Consultorio Ejemplo, sistema de turnos', text: 'Agenda semanal, fichas de pacientes, recordatorios por WhatsApp y reserva online.', demo: 'demo-turnos', label: 'sistema de turnos' },
+    { id: 'panaderia', chip: 'Panadería', name: 'Panadería Ejemplo', text: 'Catálogo por categoría, encargos con horario de retiro y tortas a medida con precio estimado.', demo: 'demo-panaderia', label: 'panadería' },
+    { id: 'peluqueria', chip: 'Peluquería y estética', name: 'Estudio Ejemplo, Peluquería', text: 'Lista de precios clara, fotos de trabajos y turnos online. Menos "¿cuánto sale?" por chat.', demo: 'demo-peluqueria', label: 'peluquería' },
     { id: 'profesional', chip: 'Nutrición', name: 'Lic. Laura Ejemplo, Nutrición', text: 'Una página propia que explica cómo trabajás y lleva directo a pedir turno por WhatsApp.', demo: 'demo-profesional', label: 'nutrición' },
     { id: 'kinesiologo', chip: 'Kinesiología', name: 'Lic. Pablo Ejemplo, Kinesiología', text: 'Tu paciente toca dónde le duele y te escribe con la consulta ya explicada.', demo: 'demo-kinesiologo', label: 'kinesiología' },
     { id: 'abogado', chip: 'Abogados', name: 'Dr. Martín Ejemplo, Abogado laboral', text: 'La persona elige qué le pasó, entiende sus opciones y te escribe con su caso contado.', demo: 'demo-abogado', label: 'abogado' },
-    { id: 'cosmetologa', chip: 'Cosmetología', name: 'Consultorio Ejemplo, cosmetóloga con turnos', text: 'Trabajos antes y después, turnos con seña y "Mis turnos" para reprogramar. En el panel: agenda, pagos y a qué clientas recordarles que vuelvan.', demo: 'demo-cosmetologa', label: 'cosmetología' },
     { id: 'salon', chip: 'Salón con equipo', name: 'Salón Ejemplo, pelo, uñas y estética', text: 'La clienta elige el servicio y con quién, o la primera libre. En el panel: agenda por profesional, comisiones de la semana, caja y fichas con fórmulas de color.', demo: 'demo-salon', label: 'salón' },
-    { id: 'peluqueria', chip: 'Peluquería y estética', name: 'Estudio Ejemplo, Peluquería', text: 'Lista de precios clara, fotos de trabajos y turnos online. Menos "¿cuánto sale?" por chat.', demo: 'demo-peluqueria', label: 'peluquería' },
-    { id: 'catalogo', chip: 'Comida', name: 'Rotisería Ejemplo', text: 'Tu cliente arma el pedido con cantidades y te llega en un solo mensaje, con el total.', demo: 'demo-catalogo', label: 'rotisería' },
-    { id: 'panaderia', chip: 'Panadería', name: 'Panadería Ejemplo', text: 'Catálogo por categoría, encargos con horario de retiro y tortas a medida con precio estimado.', demo: 'demo-panaderia', label: 'panadería' },
-    { id: 'tienda', chip: 'Ropa y accesorios', name: 'Tienda Ejemplo', text: 'Eligen color, talle y cantidad, y te llega el pedido completo para confirmar stock.', demo: 'demo-tienda', label: 'tienda de ropa' },
     { id: 'perfumes', chip: 'Perfumes y cosmética', name: 'Aura Ejemplo, perfumes y decants', text: 'Un test recomienda aromas y cada ficha muestra notas, presentaciones y precio.', demo: 'demo-perfumes', label: 'perfumería' },
     { id: 'fotografia', chip: 'Fotografía y eventos', name: 'Lucía Ejemplo, Fotografía', text: 'Galería por tipo de evento y consulta de disponibilidad con fecha, lugar y tipo de evento.', demo: 'demo-fotografia', label: 'fotografía' },
     { id: 'turismo', chip: 'Turismo', name: 'Viajes Ejemplo', text: 'Destinos con precios y un "armá tu viaje" que te manda el pedido de cotización completo.', demo: 'demo-turismo', label: 'turismo' },
@@ -1120,9 +1149,7 @@
     { id: 'gimnasio', chip: 'Gimnasio', name: 'Gimnasio Ejemplo, con gestión de socios', text: 'Reservas de clases y consulta de cuota con el DNI. En el panel: ingresos, vencimientos y recordatorios por WhatsApp.', demo: 'demo-gimnasio', label: 'gimnasio' },
     { id: 'inmobiliaria', chip: 'Inmobiliaria', name: 'Inmobiliaria Ejemplo, con panel', text: 'Solo se ve lo que está disponible, y la visita se agenda en un horario libre. Lo que reservás en el panel desaparece de la web.', demo: 'demo-inmobiliaria', label: 'inmobiliaria' },
     { id: 'cabanas', chip: 'Cabañas y alojamiento', name: 'Cabañas Ejemplo, con reservas', text: 'Eligen fechas y personas, ven qué cabaña está libre con el precio final y reservan con seña.', demo: 'demo-cabanas', label: 'cabañas' },
-    { id: 'cotizador', chip: 'Servicios con presupuesto', name: 'Cerrajería Ejemplo 24hs', text: 'Tu cliente elige el servicio y el horario, ve el precio al instante y te confirma por WhatsApp.', demo: 'demo-cotizador', label: 'cotizador' },
-    { id: 'vendedor', chip: 'Vendedores y viajantes', name: 'Lucas Ejemplo, asesor comercial', text: 'Tarjeta digital para tus clientes y un panel con tu ruta, a quién llamar hoy y cuánto te falta para la meta.', demo: 'demo-vendedor', label: 'vendedor' },
-    { id: 'turnos', chip: 'Turnos y agenda', name: 'Consultorio Ejemplo, sistema de turnos', text: 'Agenda semanal, fichas de pacientes, recordatorios por WhatsApp y reserva online.', demo: 'demo-turnos', label: 'sistema de turnos' }
+    { id: 'vendedor', chip: 'Vendedores y viajantes', name: 'Lucas Ejemplo, asesor comercial', text: 'Tarjeta digital para tus clientes y un panel con tu ruta, a quién llamar hoy y cuánto te falta para la meta.', demo: 'demo-vendedor', label: 'vendedor' }
   ];
 
   // Cotizador de MARCEM: precios de referencia aprobados (precios-y-paquetes v2)
