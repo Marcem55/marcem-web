@@ -229,6 +229,7 @@
   .price { font-size: 30px; line-height: 34px; font-weight: 800; color: #0B3D53; letter-spacing: -0.01em; }
   .price small { display: block; font-size: 13px; line-height: 18px; font-weight: 700; color: #6B7780; letter-spacing: 0; }
   .svc-meta { font-size: 13px; font-weight: 700; color: #1E6A89; }
+  .svc-easy { align-self: flex-start; font-size: 13px; font-weight: 700; color: #0B3D53; background: #E4EEF1; border-radius: 10px; padding: 6px 10px; }
   .svc-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 21px; color: #4B5760; }
   .svc-list li { padding-left: 18px; position: relative; }
   .svc-list li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 6px; height: 6px; border-radius: 2px; background: #8EC5DA; }
@@ -239,19 +240,12 @@
   .pack .price small { color: #8EC5DA; }
   .pack p { margin: 0; font-size: 14px; line-height: 21px; color: #B9D0DA; }
   .packs-head { margin: 36px 0 0; display: flex; flex-direction: column; gap: 4px; }
-  .packs-head h3, .asis-head h3 { margin: 0; font-size: 20px; font-weight: 800; color: #0B3D53; }
-  .packs-head p, .asis-head p { margin: 0; font-size: 14px; line-height: 21px; color: #4B5760; }
+  .packs-head h3 { margin: 0; font-size: 20px; font-weight: 800; color: #0B3D53; }
+  .packs-head p { margin: 0; font-size: 14px; line-height: 21px; color: #4B5760; }
   .packs-head + .packs { margin-top: 14px; }
   .pack-save { align-self: flex-start; font-size: 12px; font-weight: 800; color: #0B3D53; background: #8EC5DA; border-radius: 999px; padding: 4px 10px; }
-  .asis-head { margin: 36px 0 0; display: flex; flex-direction: column; gap: 4px; }
-  .asis-head + .asis { margin-top: 14px; }
   .quote { margin: 6px 0 2px; padding: 4px 0 4px 14px; border-left: 3px solid #25D366; font-size: 14px; line-height: 22px; color: #12181C; }
   .quote cite { display: block; margin-top: 6px; font-style: normal; font-size: 13px; font-weight: 700; color: #1E6A89; }
-  .asis { margin-top: 22px; background: #FFFFFF; border: 2px solid #0B3D53; border-radius: 16px; padding: 18px; display: grid; gap: 10px; }
-  .asis h3 { margin: 0; font-size: 20px; font-weight: 800; color: #0B3D53; }
-  .asis p { margin: 0; font-size: 15px; line-height: 23px; color: #4B5760; }
-  .asis-link { justify-self: start; font-weight: 700; color: #0B3D53; }
-  @media (min-width: 900px) { .asis { grid-template-columns: 1.4fr 1fr; align-items: center; column-gap: 28px; } .asis-txt { grid-row: span 3; } }
   .price-foot { margin: 22px auto 0; max-width: 720px; text-align: center; font-size: 14px; line-height: 22px; color: #4B5760; }
 
   /* Casos */
@@ -752,6 +746,7 @@
           <span class="price"><small>Desde</small>$240.000</span>
           <span class="svc-meta">Lista en 7 a 10 días</span>
           <p style="margin: 0; font-size: 15px; line-height: 23px; color: #4B5760;">La página, más un panel para manejarla vos sin depender de nadie.</p>
+          <span class="svc-easy">Se usa desde el celular, sin saber de sistemas. Te enseño en la entrega.</span>
           <ul class="svc-list">
             <li>Cargás y editás productos, precios o stock desde el celular</li>
             <li>O manejás tus turnos y reservas en un solo lugar</li>
@@ -787,19 +782,6 @@
           <span class="price">$299.000<small>Por separado: $330.000 + dominio</small></span>
           <p>Página + panel + tu dominio .com el primer año + 3 meses de mantenimiento.</p>
         </div>
-      </div>
-      <div class="asis-head reveal">
-        <h3>Para sumar a cualquiera</h3>
-        <p>Se agrega a tu página o funciona solo, en tu número de WhatsApp.</p>
-      </div>
-      <div class="asis reveal">
-        <div class="asis-txt">
-          <h3>Asistente de WhatsApp</h3>
-          <p>Responde precios, horarios y envíos con la información de tu negocio, a cualquier hora. Toma el pedido, el turno o el presupuesto y te avisa. Si no sabe algo, no inventa: te pasa la conversación.</p>
-        </div>
-        <span class="price"><small>Armado</small>$250.000<small>+ $60.000 por mes (IA, hosting y ajustes)</small></span>
-        <span class="svc-meta">Listo en 1 a 2 semanas, en tu número de WhatsApp</span>
-        <a class="asis-link" href="demo-asistente">Probá la demo del asistente</a>
       </div>
       <p class="price-foot reveal">Precios en pesos. Todo incluye una ronda de ajustes, publicación, explicación de uso y soporte el primer mes. Después, si querés, mantenimiento mensual desde $30.000.</p>
     </div>
@@ -1112,7 +1094,7 @@
           <span class="eyebrow eyebrow-light">Sin compromiso</span>
           <h2 class="cta-title">Mirá tu negocio funcionando antes de decidir</h2>
           <p class="cta-text">Contame tu rubro y qué querés resolver. Te armo una muestra con el nombre de tu negocio y tus productos o servicios, y recién ahí decidís si avanzamos.</p>
-          <a href="https://wa.me/5493364626434?text=Hola%2C%20Marcelo.%20Quiero%20que%20me%20armes%20una%20muestra%20con%20mi%20negocio.%20Mi%20rubro%20es%3A%20" class="btn-wa" data-src="cierre">Quiero mi muestra</a>
+          <a href="https://wa.me/5493364626434?text=Hola%2C%20Marcelo.%20Quiero%20que%20me%20armes%20una%20muestra%20con%20mi%20negocio.%20Mi%20rubro%20es%3A%20" class="btn-wa" data-src="cierre">Pedir mi muestra sin compromiso</a>
           <span class="hero-note">Te respondo yo, el mismo día.</span>
         </div>
       </div>
