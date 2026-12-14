@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baterías Forza | Catálogo con precios al día | Maqueta de propuesta</title>
+<meta name="description" content="Maqueta de propuesta para Baterías Forza: catálogo por secciones con precios en dólares que se muestran en pesos al día y pedido por WhatsApp, hecha por MARCEM.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#24272B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='8' width='26' height='20' rx='3' fill='%2324272B'/%3E%3Crect x='7' y='4' width='6' height='5' rx='1' fill='%23C8312B'/%3E%3Crect x='19' y='4' width='6' height='5' rx='1' fill='%238A939B'/%3E%3Cpath d='M17 11l-6 9h5l-1 6 6-9h-5z' fill='%23F2C230'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --hormigon:#EEF0EE;
+  --carbon:#24272B;
+  --grafito:#3A3F44;
+  --acero:#6E7780;
+  --linea:#D5DAD8;
+  --senal:#F2C230;     /* amarillo de etiqueta de batería */
+  --senal-s:#FBEFC4;
+  --borne:#C8312B;     /* borne positivo */
+  --wa:#1E8A4C;
+  --pend:#8A5A00;
+  --blanco:#FFFFFF;
+  --tec:"Chakra Petch","Bahnschrift","Arial Narrow",system-ui,sans-serif;
+  --sans:"Atkinson Hyperlegible","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--hormigon);color:var(--carbon);font:400 16px/1.55 var(--sans);overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--borne);outline-offset:2px;border-radius:4px}
+h1,h2,h3{font-family:var(--tec);line-height:1.1;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.hidden{display:none!important}
+
+/* barra de maqueta + selector */
+.mq{background:var(--carbon);color:#E8EAEA;font-size:13px}
+.mq .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;padding-bottom:8px}
+.mq b{color:var(--senal)}
+.switch{display:inline-flex;background:#3A3F44;border-radius:6px;padding:3px}
+.switch button{border:0;background:transparent;color:#C9CED1;padding:6px 12px;border-radius:4px;font-family:var(--tec);font-weight:600;font-size:13px}
+.switch button[aria-pressed="true"]{background:var(--senal);color:var(--carbon)}
+
+/* encabezado */
+header.top{background:var(--blanco);border-bottom:1px solid var(--linea)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+.marca{display:flex;align-items:center;gap:10px;font-family:var(--tec);font-weight:700;font-size:22px;letter-spacing:.04em}
+.marca .pend-logo{border:2px dashed var(--pend);color:var(--pend);font:700 10px/1.1 var(--sans);padding:5px 6px;border-radius:4px;text-align:center;letter-spacing:0}
+.btn-wa{display:inline-flex;align-items:center;gap:8px;background:var(--wa);color:#fff;border:0;border-radius:6px;padding:10px 14px;font-weight:700;text-decoration:none}
+.btn-wa svg{width:18px;height:18px;flex:none}
+
+/* hero */
+.hero{padding:28px 0 10px}
+.hero h1{font-size:clamp(30px,7.4vw,54px);font-weight:700;max-width:13em}
+.hero p{max-width:34em;color:var(--grafito);margin:12px 0 0;font-size:17px}
+.dolar{margin-top:18px;display:inline-flex;align-items:center;gap:12px;background:var(--carbon);color:#fff;border-radius:8px;padding:10px 14px}
+.dolar .v{font-family:var(--tec);font-weight:700;font-size:22px;color:var(--senal)}
+.dolar .ej{color:var(--senal);border-color:var(--senal)}
+.dolar small{display:block;color:#BFC5C8;font-size:12px;line-height:1.3}
+
+/* selector de secciones: celdas de batería */
+.celdas-box{position:sticky;top:0;z-index:5;background:var(--hormigon);padding:14px 0 10px;border-bottom:1px solid var(--linea)}
+.celdas{display:flex;align-items:stretch;gap:0;max-width:640px}
+.celdas .cuerpo{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;border:3px solid var(--carbon);border-radius:6px;padding:4px;background:var(--blanco)}
+.celdas .polo{width:8px;margin:12px 0;background:var(--carbon);border-radius:0 3px 3px 0}
+.celda{border:0;border-radius:3px;background:#E3E7E5;padding:9px 2px;font-family:var(--tec);font-weight:600;font-size:clamp(11px,3.1vw,14px);color:var(--grafito);transition:background .2s}
+.celda .c{display:none}
+@media (max-width:520px){.celda .l{display:none}.celda .c{display:inline}}
+.celda.llena{background:var(--senal);color:var(--carbon)}
+.celda[aria-pressed="true"]{background:var(--carbon);color:var(--senal)}
+.carga{font-size:13px;color:var(--acero);margin-top:6px}
+.buscar{margin-top:10px;width:100%;max-width:640px;border:1px solid var(--linea);background:var(--blanco);border-radius:6px;padding:10px 12px}
+
+/* productos */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;padding:22px 0 36px}
+.bat{position:relative;background:var(--blanco);border:2px solid var(--carbon);border-radius:8px;padding:16px 14px 14px;margin-top:10px;display:flex;flex-direction:column}
+.bat::before,.bat::after{content:"";position:absolute;top:-10px;width:26px;height:9px;border:2px solid var(--carbon);border-bottom:0;border-radius:3px 3px 0 0}
+.bat::before{left:18%;background:var(--borne)}
+.bat::after{right:18%;background:var(--acero)}
+.bat .signos{position:absolute;top:6px;left:0;right:0;display:flex;justify-content:space-between;padding:0 calc(18% + 8px);font:700 13px var(--tec);color:var(--acero)}
+.bat .etq{background:var(--senal);margin:8px -14px 12px;padding:8px 14px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.bat .etq b{font-family:var(--tec);font-size:20px}
+.bat .etq span{font-size:13px;font-weight:700}
+.bat h3{font-size:17px}
+.bat ul{list-style:none;padding:0;margin:8px 0 12px;font-size:14px;color:var(--grafito)}
+.bat li{display:flex;justify-content:space-between;border-bottom:1px dotted var(--linea);padding:3px 0}
+.precio{margin-top:auto}
+.precio .ars{font-family:var(--tec);font-weight:700;font-size:28px;line-height:1}
+.precio small{display:block;color:var(--acero);font-size:13px;margin-top:3px}
+.bat .btn-wa{margin-top:12px;justify-content:center}
+.ej{display:inline-block;font-size:11px;font-weight:700;color:var(--pend);border:1px dashed var(--pend);border-radius:3px;padding:0 5px;margin-left:4px;vertical-align:middle}
+.vacio{grid-column:1/-1;text-align:center;color:var(--acero);padding:30px 0}
+
+/* info */
+.info{background:var(--blanco);border-top:1px solid var(--linea);padding:28px 0}
+.info .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.info h2{font-size:20px;margin-bottom:6px}
+.pend{border:2px dashed var(--pend);color:var(--pend);border-radius:6px;padding:8px 10px;font-weight:700;font-size:14px;background:#FFF8E6}
+footer{background:var(--carbon);color:#C9CED1;font-size:13px;padding:18px 0 90px}
+footer a{color:var(--senal)}
+.flotante{position:fixed;right:16px;bottom:16px;z-index:8;box-shadow:0 6px 18px rgba(0,0,0,.25);border-radius:99px;padding:13px 18px}
+
+/* panel */
+.panel{padding:24px 0 60px}
+.panel h1{font-size:clamp(26px,6vw,38px)}
+.panel .sub{color:var(--grafito);margin:6px 0 18px}
+.caja{background:var(--blanco);border:1px solid var(--linea);border-radius:8px;padding:16px;margin-bottom:18px}
+.caja h2{font-size:19px;margin-bottom:10px}
+.cot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.cot label{display:block;font-size:13px;font-weight:700;color:var(--grafito);margin-bottom:4px}
+.cot select,.cot input[type=number]{width:100%;border:1px solid var(--linea);border-radius:6px;padding:9px 10px;background:#fff}
+.lectura{background:var(--carbon);color:#fff;border-radius:8px;padding:12px 14px}
+.lectura .v{font:700 28px var(--tec);color:var(--senal)}
+.lectura small{color:#BFC5C8;display:block;font-size:12px}
+input[type=range]{width:100%;accent-color:var(--borne)}
+.nota{font-size:13px;color:var(--acero);margin-top:10px}
+.tabla{width:100%;border-collapse:collapse;font-size:14px}
+.tabla th{text-align:left;font-size:12px;color:var(--acero);border-bottom:2px solid var(--carbon);padding:6px 6px 6px 0}
+.tabla td{border-bottom:1px solid var(--linea);padding:7px 6px 7px 0;vertical-align:middle}
+.tabla input[type=number]{width:80px;border:1px solid var(--linea);border-radius:5px;padding:5px 6px}
+.tabla .ars{font-family:var(--tec);font-weight:700;white-space:nowrap}
+.scroll{overflow-x:auto}
+.toggle{border:1px solid var(--linea);background:#fff;border-radius:5px;padding:4px 8px;font-size:13px}
+.toggle[aria-pressed="false"]{background:#F3D6D4;border-color:var(--borne);color:#7A1C18}
+.alta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+.alta input,.alta select{width:100%;border:1px solid var(--linea);border-radius:6px;padding:9px 10px;background:#fff}
+.alta label{font-size:13px;font-weight:700;color:var(--grafito)}
+.btn{border:0;background:var(--carbon);color:#fff;border-radius:6px;padding:10px 14px;font-weight:700}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(20,22,24,.6);display:grid;place-items:center;padding:16px;z-index:20}
+.modal .card{background:#fff;border-radius:10px;max-width:420px;width:100%;padding:18px}
+.modal h2{font-size:19px;margin-bottom:8px}
+.burbuja{background:#DCF8C6;border-radius:8px 8px 2px 8px;padding:10px 12px;white-space:pre-wrap;font-size:15px}
+.modal .acc{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;font-size:13px;color:var(--acero)}
+</style>
+</head>
+<body>
+
+<div class="mq" role="region" aria-label="Aviso de maqueta">
+  <div class="wrap">
+    <span>Maqueta de propuesta para <b>Baterías Forza</b>, hecha por MARCEM. Productos y precios de ejemplo.</span>
+    <div class="switch" role="group" aria-label="Elegir vista">
+      <button type="button" id="v-cli" aria-pressed="true">Lo que ve tu cliente</button>
+      <button type="button" id="v-pan" aria-pressed="false">Panel del negocio</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== VISTA CLIENTE ===================== -->
+<div id="cliente">
+  <header class="top">
+    <div class="wrap">
+      <div class="marca"><span class="pend-logo">Tu logo<br>acá</span>FORZA</div>
+      <a class="btn-wa" href="#" data-wa="general"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.5-.7-4-3.5-4.1-3.7-1-1.3-1-2.5 .6-1.8.9-2 .5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6s.7 1.2 1.5 1.9c1 .9 1.9 1.2 2.1 1.3s.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3s.1.6-.1 1.2z"/></svg>Escribinos</a>
+    </div>
+  </header>
+
+  <section class="hero wrap">
+    <h1>La batería que necesitás, con el precio de hoy.</h1>
+    <p>Para autos, motos, camionetas, camiones y autoelevadores. Elegí la sección, mirá el precio y pedila por WhatsApp.</p>
+    <div class="dolar" aria-live="polite">
+      <div><small>Precios en pesos con el dólar <span data-fuente>blue</span> de hoy</small><span class="v" data-dolar></span></div>
+      <span class="ej">valor de ejemplo</span>
+    </div>
+  </section>
+
+  <div class="celdas-box">
+    <div class="wrap">
+      <div class="celdas" role="group" aria-label="Secciones del catálogo">
+        <div class="cuerpo" id="celdas"></div><div class="polo" aria-hidden="true"></div>
+      </div>
+      <div class="carga" id="carga"></div>
+      <input class="buscar" id="buscar" type="search" placeholder="Buscar: 65Ah, AGM, moto…" aria-label="Buscar batería">
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </main>
+
+  <section class="info">
+    <div class="wrap cols">
+      <div><h2>Dónde retirarla</h2><div class="pend">Dirección del punto de entrega a confirmar</div></div>
+      <div><h2>Horarios</h2><div class="pend">Días y horarios a confirmar</div></div>
+      <div><h2>¿No sabés cuál te va?</h2><p style="margin:0">Mandanos marca, modelo y año de tu vehículo y te decimos cuál le corresponde.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">Baterías Forza · Maqueta de propuesta hecha por <a href="https://marcem.com.ar">MARCEM</a>. Los productos, precios y la cotización son de ejemplo.</div>
+  </footer>
+  <a class="btn-wa flotante" href="#" data-wa="general" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>WhatsApp</a>
+</div>
+
+<!-- ===================== VISTA PANEL ===================== -->
+<div id="panel" class="hidden">
+  <div class="wrap panel">
+    <h1>Panel de Forza</h1>
+    <p class="sub">Acá cargás los precios en dólares una sola vez. La web los muestra en pesos con la cotización del día.</p>
+
+    <section class="caja">
+      <h2>Cotización y fórmula</h2>
+      <div class="cot">
+        <div class="lectura"><small>Dólar <span data-fuente>blue</span> de hoy (venta)</small><span class="v" data-dolar></span><small>En la web real se toma sola todos los días. Acá podés moverlo para probar.</small></div>
+        <div>
+          <label for="f-fuente">Cotización de referencia</label>
+          <select id="f-fuente"><option value="blue">Dólar blue (venta)</option><option value="oficial">Dólar oficial (venta)</option></select>
+          <label for="f-sim" style="margin-top:12px">Simular cotización: <span id="sim-v"></span></label>
+          <input id="f-sim" type="range" min="900" max="2200" step="5">
+        </div>
+        <div>
+          <label for="f-margen">Ajuste sobre el precio (%)</label>
+          <input id="f-margen" type="number" min="-30" max="100" step="1" value="0">
+          <label for="f-red" style="margin-top:12px">Redondear a</label>
+          <select id="f-red"><option value="100">$100</option><option value="500">$500</option><option value="1000">$1.000</option><option value="1">Sin redondeo</option></select>
+        </div>
+      </div>
+      <p class="nota">Fórmula: precio en dólares × cotización del día × (1 + ajuste), redondeado. Si un día no se puede leer la cotización, queda la última: nunca aparece un precio en cero.</p>
+    </section>
+
+    <section class="caja">
+      <h2>Productos</h2>
+      <div class="scroll">
+        <table class="tabla">
+          <thead><tr><th>Producto</th><th>Sección</th><th>USD</th><th>En la web</th><th>Visible</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="caja">
+      <h2>Sumar un producto</h2>
+      <form class="alta" id="alta">
+        <div><label for="a-nom">Nombre</label><input id="a-nom" required maxlength="60" placeholder="Batería 12V 80Ah"></div>
+        <div><label for="a-sec">Sección</label><select id="a-sec"></select></div>
+        <div><label for="a-usd">Precio en USD</label><input id="a-usd" type="number" min="1" max="99999" step="1" required></div>
+        <div><label for="a-gar">Garantía (meses)</label><input id="a-gar" type="number" min="0" max="60" step="1" value="12"></div>
+        <button class="btn" type="submit">Agregar al catálogo</button>
+      </form>
+      <p class="nota">Lo que agregás aparece en “Lo que ve tu cliente”, en su sección, con el precio en pesos ya calculado.</p>
+    </section>
+  </div>
+</div>
+
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-t">
+  <div class="card">
+    <h2 id="m-t">Así te llega el pedido</h2>
+    <div class="burbuja" id="m-msg"></div>
+    <div class="acc"><span>En la maqueta no se envía nada.</span><button class="btn" type="button" id="m-ok">Entendido</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var SECC = ["Autos","Motos","Camionetas","Camiones","Autoelevadores"];
+  var CORTO = ["Autos","Motos","Camion­etas","Camiones","Autoele­vadores"];
+  var COT = {blue:1475, oficial:1050}; // valores de ejemplo
+  var st = {fuente:"blue", dolar:COT.blue, margen:0, red:100, sec:"Autos", q:""};
+  var P = [
+    {n:"Batería 12V 45Ah",s:"Autos",usd:78,v:"12V",a:"45Ah",cca:"360 A",g:12,t:"Plomo-ácido libre de mantenimiento"},
+    {n:"Batería 12V 65Ah",s:"Autos",usd:95,v:"12V",a:"65Ah",cca:"540 A",g:12,t:"Libre de mantenimiento"},
+    {n:"Batería 12V 75Ah",s:"Autos",usd:112,v:"12V",a:"75Ah",cca:"640 A",g:18,t:"Libre de mantenimiento"},
+    {n:"Batería 12V 70Ah AGM",s:"Autos",usd:185,v:"12V",a:"70Ah",cca:"720 A",g:24,t:"AGM para start-stop"},
+    {n:"Batería moto 12V 5Ah",s:"Motos",usd:28,v:"12V",a:"5Ah",cca:"65 A",g:6,t:"Sellada"},
+    {n:"Batería moto 12V 7Ah",s:"Motos",usd:34,v:"12V",a:"7Ah",cca:"100 A",g:6,t:"Sellada"},
+    {n:"Batería moto 12V 9Ah gel",s:"Motos",usd:46,v:"12V",a:"9Ah",cca:"135 A",g:12,t:"Gel"},
+    {n:"Batería moto 12V 12Ah",s:"Motos",usd:58,v:"12V",a:"12Ah",cca:"180 A",g:12,t:"Sellada"},
+    {n:"Batería 12V 90Ah",s:"Camionetas",usd:140,v:"12V",a:"90Ah",cca:"760 A",g:18,t:"Libre de mantenimiento"},
+    {n:"Batería 12V 110Ah",s:"Camionetas",usd:165,v:"12V",a:"110Ah",cca:"850 A",g:18,t:"Libre de mantenimiento"},
+    {n:"Batería 12V 95Ah AGM",s:"Camionetas",usd:230,v:"12V",a:"95Ah",cca:"850 A",g:24,t:"AGM para start-stop"},
+    {n:"Batería 12V 150Ah",s:"Camiones",usd:210,v:"12V",a:"150Ah",cca:"1000 A",g:12,t:"Servicio pesado"},
+    {n:"Batería 12V 180Ah",s:"Camiones",usd:245,v:"12V",a:"180Ah",cca:"1100 A",g:12,t:"Servicio pesado"},
+    {n:"Batería 12V 220Ah",s:"Camiones",usd:290,v:"12V",a:"220Ah",cca:"1300 A",g:12,t:"Servicio pesado"},
+    {n:"Batería de tracción 24V",s:"Autoelevadores",usd:1450,v:"24V",a:"375Ah",cca:"—",g:12,t:"Tracción, autoelevador eléctrico"},
+    {n:"Batería de tracción 48V",s:"Autoelevadores",usd:2600,v:"48V",a:"500Ah",cca:"—",g:12,t:"Tracción, autoelevador eléctrico"},
+    {n:"Batería 12V 100Ah arranque",s:"Autoelevadores",usd:150,v:"12V",a:"100Ah",cca:"800 A",g:12,t:"Autoelevador a combustión"}
+  ].map(function(p,i){p.id=i+1;p.vis=true;return p;});
+  var nextId = P.length+1;
+
+  var $ = function(id){return document.getElementById(id);};
+  var fmt = new Intl.NumberFormat("es-AR");
+  function ars(usd){
+    var x = usd*st.dolar*(1+st.margen/100);
+    return Math.max(st.red, Math.round(x/st.red)*st.red);
+  }
+  function el(tag, attrs, text){
+    var e=document.createElement(tag);
+    if(attrs) for(var k in attrs){ if(k==="class") e.className=attrs[k]; else e.setAttribute(k,attrs[k]); }
+    if(text!=null) e.textContent=text;
+    return e;
+  }
+
+  function pintarDolar(){
+    document.querySelectorAll("[data-dolar]").forEach(function(n){n.textContent="$ "+fmt.format(st.dolar);});
+    document.querySelectorAll("[data-fuente]").forEach(function(n){n.textContent=st.fuente;});
+    $("sim-v").textContent="$ "+fmt.format(st.dolar);
+    $("f-sim").value=st.dolar;
+  }
+
+  function pintarCeldas(){
+    var c=$("celdas"); c.textContent="";
+    var idx=SECC.indexOf(st.sec);
+    SECC.forEach(function(s,i){
+      var b=el("button",{type:"button","class":"celda"+(i<idx?" llena":""),"aria-pressed":String(s===st.sec),"aria-label":s});
+      b.appendChild(el("span",{"class":"l","aria-hidden":"true"},s)); b.appendChild(el("span",{"class":"c","aria-hidden":"true"},CORTO[i]));
+      b.addEventListener("click",function(){st.sec=s;st.q="";$("buscar").value="";pintarCeldas();pintarGrid();});
+      c.appendChild(b);
+    });
+    var n=P.filter(function(p){return p.vis&&p.s===st.sec;}).length;
+    $("carga").textContent=st.sec+": "+n+(n===1?" batería":" baterías")+" con precio de hoy.";
+  }
+
+  function pintarGrid(){
+    var g=$("grid"); g.textContent="";
+    var q=st.q.trim().toLowerCase();
+    var lista=P.filter(function(p){
+      if(!p.vis) return false;
+      if(q) return (p.n+" "+p.t+" "+p.a+" "+p.s).toLowerCase().indexOf(q)>-1;
+      return p.s===st.sec;
+    });
+    if(!lista.length){ g.appendChild(el("p",{"class":"vacio"},"No hay baterías para esa búsqueda. Escribinos y te ayudamos.")); return; }
+    lista.forEach(function(p){
+      var c=el("article",{"class":"bat"});
+      var sg=el("div",{"class":"signos","aria-hidden":"true"}); sg.appendChild(el("span",null,"+")); sg.appendChild(el("span",null,"−")); c.appendChild(sg);
+      var e=el("div",{"class":"etq"}); e.appendChild(el("b",null,p.a)); e.appendChild(el("span",null,p.v)); c.appendChild(e);
+      c.appendChild(el("h3",null,p.n));
+      var ul=el("ul");
+      [["Tipo",p.t],["Arranque (CCA)",p.cca],["Garantía",p.g+" meses"],["Sección",p.s]].forEach(function(r){
+        var li=el("li"); li.appendChild(el("span",null,r[0])); li.appendChild(el("b",null,r[1])); ul.appendChild(li);
+      });
+      c.appendChild(ul);
+      var pr=el("div",{"class":"precio"});
+      pr.appendChild(el("div",{"class":"ars"},"$ "+fmt.format(ars(p.usd))));
+      var sm=el("small",null,"USD "+fmt.format(p.usd)+" al dólar "+st.fuente+" de hoy "); sm.appendChild(el("span",{"class":"ej"},"precio de ejemplo"));
+      pr.appendChild(sm); c.appendChild(pr);
+      var b=el("a",{"class":"btn-wa",href:"#"},"Pedir por WhatsApp");
+      b.addEventListener("click",function(ev){ev.preventDefault();abrirWA(p);});
+      c.appendChild(b);
+      g.appendChild(c);
+    });
+  }
+
+  function pintarTabla(){
+    var tb=$("tbody"); tb.textContent="";
+    P.forEach(function(p){
+      var tr=el("tr");
+      tr.appendChild(el("td",null,p.n));
+      tr.appendChild(el("td",null,p.s));
+      var td=el("td"); var inp=el("input",{type:"number",min:"1",max:"99999",step:"1","aria-label":"Precio en dólares de "+p.n}); inp.value=p.usd;
+      var out=el("td",{"class":"ars"},"$ "+fmt.format(ars(p.usd)));
+      inp.addEventListener("input",function(){var v=Math.round(Number(inp.value)); if(v>0&&v<100000){p.usd=v; out.textContent="$ "+fmt.format(ars(p.usd)); pintarGrid();}});
+      td.appendChild(inp); tr.appendChild(td); tr.appendChild(out);
+      var tdv=el("td"); var t=el("button",{type:"button","class":"toggle","aria-pressed":String(p.vis)},p.vis?"Visible":"Pausado");
+      t.addEventListener("click",function(){p.vis=!p.vis;pintarTodo();});
+      tdv.appendChild(t); tr.appendChild(tdv);
+      tb.appendChild(tr);
+    });
+  }
+
+  function pintarTodo(){pintarDolar();pintarCeldas();pintarGrid();pintarTabla();}
+
+  function abrirWA(p){
+    var msg = p ? "Hola Forza, quiero la "+p.n+" (sección "+p.s+").\nEn la web figura a $ "+fmt.format(ars(p.usd))+".\n¿Me confirmás stock y dónde la retiro?"
+                : "Hola Forza, estoy buscando una batería. ¿Me ayudan a elegir la que le va a mi vehículo?";
+    $("m-msg").textContent=msg;
+    $("modal").classList.remove("hidden");
+    $("m-ok").focus();
+  }
+  function cerrar(){$("modal").classList.add("hidden");}
+  $("m-ok").addEventListener("click",cerrar);
+  $("modal").addEventListener("click",function(e){if(e.target===this)cerrar();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")cerrar();});
+  document.querySelectorAll('[data-wa="general"]').forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();abrirWA(null);});});
+
+  function vista(panel){
+    $("cliente").classList.toggle("hidden",panel);
+    $("panel").classList.toggle("hidden",!panel);
+    $("v-cli").setAttribute("aria-pressed",String(!panel));
+    $("v-pan").setAttribute("aria-pressed",String(panel));
+    window.scrollTo(0,0);
+  }
+  $("v-cli").addEventListener("click",function(){vista(false);});
+  $("v-pan").addEventListener("click",function(){vista(true);});
+
+  $("buscar").addEventListener("input",function(){st.q=this.value.slice(0,40);pintarGrid();});
+  $("f-fuente").addEventListener("change",function(){st.fuente=this.value==="oficial"?"oficial":"blue";st.dolar=COT[st.fuente];pintarTodo();});
+  $("f-sim").addEventListener("input",function(){st.dolar=Number(this.value)||st.dolar;COT[st.fuente]=st.dolar;pintarDolar();pintarGrid();pintarTabla();});
+  $("f-margen").addEventListener("input",function(){var v=Number(this.value); if(v>=-30&&v<=100){st.margen=v;pintarGrid();pintarTabla();}});
+  $("f-red").addEventListener("change",function(){var v=Number(this.value); st.red=[1,100,500,1000].indexOf(v)>-1?v:100; pintarGrid();pintarTabla();});
+
+  var sel=$("a-sec"); SECC.forEach(function(s){var o=el("option",{value:s},s); sel.appendChild(o);});
+  $("alta").addEventListener("submit",function(e){
+    e.preventDefault();
+    var n=$("a-nom").value.trim().slice(0,60), s=sel.value, usd=Math.round(Number($("a-usd").value)), g=Math.round(Number($("a-gar").value)||0);
+    if(!n||SECC.indexOf(s)<0||!(usd>0&&usd<100000)) return;
+    var m=n.match(/(\d+)\s*Ah/i), v=n.match(/(\d+)\s*V\b/i);
+    P.unshift({id:nextId++,n:n,s:s,usd:usd,v:v?v[1]+"V":"12V",a:m?m[1]+"Ah":"—",cca:"A cargar",g:Math.max(0,Math.min(60,g)),t:"A cargar",vis:true});
+    st.sec=s; this.reset(); $("a-gar").value=12;
+    pintarTodo();
+  });
+
+  pintarTodo();
+})();
+</script>
+</body>
+</html>
