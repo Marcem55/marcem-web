@@ -651,13 +651,13 @@
           <div class="layer">
             <span class="cot-kick">Te conviene</span>
             <h3 class="cot-name" id="cot-name">Página</h3>
-            <div class="cot-price"><b id="cot-price">$140.000</b><span id="cot-price-note">desde, pago único</span></div>
+            <div class="cot-price"><b id="cot-price">Desde $140.000</b><span id="cot-price-note">pago único</span></div>
             <span class="cot-time" id="cot-time">Lista en 3 a 5 días</span>
             <ul class="cot-what" id="cot-what"></ul>
             <div class="cot-pack" id="cot-pack"></div>
             <a class="cot-demo" id="cot-demo" href="demo-dermatologa">Mirá la demo de tu rubro →</a>
             <a class="btn-wa" id="cot-wa" href="https://wa.me/5493364626434?text=Hola%2C%20Marcelo.%20Us%C3%A9%20el%20cotizador%20de%20la%20web%20de%20MARCEM." data-src="cotizador">Quiero una muestra con mi negocio</a>
-            <p class="cot-fine">Precios de referencia en pesos. El precio final va en la propuesta, antes de arrancar nada. La muestra es sin compromiso.</p>
+            <p class="cot-fine">Precios de referencia en pesos. El precio final depende de la cantidad de productos y funciones, y va en la propuesta antes de arrancar nada. La muestra es sin compromiso.</p>
           </div>
         </div>
       </form>
@@ -976,17 +976,17 @@
         <div class="card pack">
           <span class="pack-save">Ahorrás $31.000 + el dominio</span>
           <h3 style="margin: 0; font-size: 19px; font-weight: 800;">Pack Presencia</h3>
-          <span class="price">$199.000<small>Por separado: $230.000 + dominio</small></span>
+          <span class="price"><small>Desde</small>$199.000<small>Por separado: $230.000 + dominio</small></span>
           <p>Página + tu dominio .com el primer año + 3 meses de mantenimiento.</p>
         </div>
         <div class="card pack">
           <span class="pack-save">Ahorrás $31.000 + el dominio</span>
           <h3 style="margin: 0; font-size: 19px; font-weight: 800;">Pack Tienda</h3>
-          <span class="price">$299.000<small>Por separado: $330.000 + dominio</small></span>
+          <span class="price"><small>Desde</small>$299.000<small>Por separado: $330.000 + dominio</small></span>
           <p>Página + panel + tu dominio .com el primer año + 3 meses de mantenimiento.</p>
         </div>
       </div>
-      <p class="price-foot reveal">Precios en pesos. Todo incluye una ronda de ajustes, publicación, explicación de uso y soporte el primer mes. Después, si querés, mantenimiento mensual desde $30.000.</p>
+      <p class="price-foot reveal"><strong>El precio final depende de la cantidad de productos y funciones.</strong> Te lo paso cerrado en la propuesta, antes de arrancar nada. Precios en pesos. Todo incluye una ronda de ajustes, publicación, explicación de uso y soporte el primer mes. Después, si querés, mantenimiento mensual desde $30.000.</p>
     </div>
   </div>
 
@@ -1162,13 +1162,13 @@
     var otro = document.createElement('option'); otro.value = 'otro'; otro.textContent = 'Otro rubro'; sel.appendChild(otro);
     var needTxt = { consultar: 'entiendan qué ofrezco y me escriban', pedido: 'armen un pedido', cotizar: 'calculen un precio o presupuesto', reservar: 'reserven un turno o una fecha', interno: 'ordenar algo interno de mi negocio' };
     var plans = {
-      pagina: { name: 'Página', price: '$140.000', note: 'desde, pago único', time: 'Lista en 3 a 5 días',
+      pagina: { name: 'Página', price: '$140.000', note: 'pago único', time: 'Lista en 3 a 5 días',
         what: ['Tu página con tu estilo, pensada para el celular', 'El pedido o la consulta te llega completa por WhatsApp', 'Una ronda de ajustes, publicación y soporte el primer mes'],
-        pack: '<b>Pack Presencia: $199.000.</b> Suma tu dominio .com el primer año y 3 meses de mantenimiento. Por separado: $230.000 + dominio.' },
-      panel: { name: 'Página + panel', price: '$240.000', note: 'desde, pago único', time: 'Lista en 7 a 10 días',
+        pack: '<b>Pack Presencia: desde $199.000.</b> Suma tu dominio .com el primer año y 3 meses de mantenimiento. Por separado: $230.000 + dominio.' },
+      panel: { name: 'Página + panel', price: '$240.000', note: 'pago único', time: 'Lista en 7 a 10 días',
         what: ['La página, más un panel para manejarla vos desde el celular', 'Cargás precios, productos, stock o turnos y se ve al instante', 'Una ronda de ajustes, publicación y soporte el primer mes'],
-        pack: '<b>Pack Tienda: $299.000.</b> Suma tu dominio .com el primer año y 3 meses de mantenimiento. Por separado: $330.000 + dominio.' },
-      sistema: { name: 'Sistema simple', price: '$350.000', note: 'desde · precio final después de charlar', time: '2 a 3 semanas, con entregas por partes',
+        pack: '<b>Pack Tienda: desde $299.000.</b> Suma tu dominio .com el primer año y 3 meses de mantenimiento. Por separado: $330.000 + dominio.' },
+      sistema: { name: 'Sistema simple', price: '$350.000', note: 'precio final después de charlar', time: '2 a 3 semanas, con entregas por partes',
         what: ['Ordena un proceso puntual: reparto, stock, socios, órdenes de trabajo o ventas', 'Pensado para usarlo desde el celular, vos y tu equipo', 'Lo vas probando por partes mientras lo armo'],
         pack: 'Antes de cotizarlo charlamos sin cargo para entender bien tu proceso.' }
     };
@@ -1184,7 +1184,7 @@
       else { els.hint.hidden = true; }
       var key = need === 'interno' ? 'sistema' : (panel === 'si' ? 'panel' : 'pagina');
       var p = plans[key];
-      els.name.textContent = p.name; els.price.textContent = p.price; els.note.textContent = p.note; els.time.textContent = p.time;
+      els.name.textContent = p.name; els.price.textContent = 'Desde ' + p.price; els.note.textContent = p.note; els.time.textContent = p.time;
       els.what.innerHTML = ''; p.what.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; els.what.appendChild(li); });
       els.pack.innerHTML = p.pack;
       var r = sel.value === 'otro' ? null : rubros[+sel.value];
